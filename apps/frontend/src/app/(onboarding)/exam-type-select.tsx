@@ -1,4 +1,5 @@
 import React from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { View, ScrollView, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 
@@ -11,6 +12,7 @@ import { Icon } from '@/components/ui/Icon';
 import { useAppStore } from '@/store/useAppStore';
 import { useTheme } from '@/app/providers/ThemeProvider';
 import { EXAM_TYPES_WITH_REAL_REELS } from '@/services/api/mockData';
+import { educationApi } from '@/services/api/educationApi';
 
 const domainCategories = [
   {
@@ -55,11 +57,27 @@ export default function ExamTypeSelectScreen() {
   const { colors } = useTheme();
   const selectedExamType = useAppStore((s) => s.selectedExamType);
   const setExamType = useAppStore((s) => s.setExamType);
-  const onlyTopicsWithReels = useAppStore((s) => s.onlyTopicsWithReels);
+  const mockOnlyTopicsWithReels = useAppStore((s) => s.onlyTopicsWithReels);
+  const isLive = useAppStore((s) => s.apiDataSource) === 'live';
+  const onlyTopicsWithReels = !isLive && mockOnlyTopicsWithReels;
 
-  const visibleCategories = onlyTopicsWithReels
-    ? domainCategories.filter((cat) => EXAM_TYPES_WITH_REAL_REELS.has(cat.id))
-    : domainCategories;
+  // Live: offer only the tracks that really have published subjects.
+  const { data: liveExamTypes } = useQuery({
+    queryKey: ['onboarding-exam-types', 'live'],
+    queryFn: () => educationApi.getExamTypes(),
+    enabled: isLive,
+  });
+
+  const visibleCategories: ReadonlyArray<{ id: string; label: string; description: string }> =
+    isLive
+      ? (liveExamTypes ?? []).map((e: any) => ({
+          id: e.examType,
+          label: e.label,
+          description: '',
+        }))
+      : onlyTopicsWithReels
+      ? domainCategories.filter((cat) => EXAM_TYPES_WITH_REAL_REELS.has(cat.id))
+      : domainCategories;
 
   return (
     <ScreenContainer scroll>

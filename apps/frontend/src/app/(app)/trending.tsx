@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, ScrollView, Pressable, Platform, StyleSheet } from 'react-native';
 import { useRouter, useIsFocused } from 'expo-router';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { VerticalReelPlayer } from '@/components/ui/VerticalReelPlayer';
 
 import { ScreenContainer } from '@/components/ui/ScreenContainer';
@@ -12,7 +12,6 @@ import { AppCard } from '@/components/ui/AppCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Icon } from '@/components/ui/Icon';
-import { BionicText } from '@/components/ui/BionicText';
 
 import { useAppStore } from '@/store/useAppStore';
 import { useTheme } from '@/app/providers/ThemeProvider';
@@ -51,7 +50,9 @@ export default function TrendingReelsScreen() {
   const queryClient = useQueryClient();
   const { colors } = useTheme();
   const viewMode = useAppStore((s) => s.viewMode);
-  const onlyTopicsWithReels = useAppStore((s) => s.onlyTopicsWithReels);
+  const mockOnlyTopicsWithReels = useAppStore((s) => s.onlyTopicsWithReels);
+  const isLive = useAppStore((s) => s.apiDataSource) === 'live';
+  const onlyTopicsWithReels = !isLive && mockOnlyTopicsWithReels;
   const likedReels = useAppStore((s) => s.likedReels);
   const userBookmarks = useAppStore((s) => s.userBookmarks);
   const isDesktop = Platform.OS === 'web' && viewMode === 'desktop';
@@ -59,6 +60,13 @@ export default function TrendingReelsScreen() {
   const [sortBy, setSortBy] = useState<TrendingReelSortBy>('trending');
   const [timeWindow, setTimeWindow] = useState<TrendingTimeWindow>('24h');
   const [selectedTrackFilter, setSelectedTrackFilter] = useState<string>('ALL');
+
+  // Live: filter chips come from the tracks that really have published content.
+  const { data: liveExamTypes } = useQuery({
+    queryKey: ['trending-exam-types', 'live'],
+    queryFn: () => educationApi.getExamTypes(),
+    enabled: isLive,
+  });
 
   const { data, isLoading, isError, refetch } = useTrendingReelsQuery({
     sortBy,
@@ -124,13 +132,21 @@ export default function TrendingReelsScreen() {
 
   const handleToggleLike = async (item: TrendingReelDto) => {
     const currentlyLiked = Boolean(likedReels?.[item.id] ?? item.viewerState?.isLiked);
-    await educationApi.engageWithReel(item.id, currentlyLiked ? 'unlike' : 'like');
+    try {
+      await educationApi.engageWithReel(item.id, currentlyLiked ? 'unlike' : 'like');
+    } catch (e) {
+      console.warn('[trending] like failed:', e);
+    }
     queryClient.invalidateQueries({ queryKey: ['trendingReels'] });
     queryClient.invalidateQueries({ queryKey: ['homeFeed'] });
   };
 
   const handleToggleBookmark = async (item: TrendingReelDto) => {
-    await educationApi.toggleBookmark(item.topicId, item.id);
+    try {
+      await educationApi.toggleBookmark(item.topicId, item.id);
+    } catch (e) {
+      console.warn('[trending] bookmark failed:', e);
+    }
     queryClient.invalidateQueries({ queryKey: ['trendingReels'] });
     queryClient.invalidateQueries({ queryKey: ['bookmarks'] });
   };
@@ -183,7 +199,12 @@ export default function TrendingReelsScreen() {
   const items = data.items ?? [];
   const pulse = data.communityPulse;
 
-  const trackOptions = onlyTopicsWithReels
+  const trackOptions = isLive
+    ? [
+        { id: 'ALL', label: 'All Tracks' },
+        ...(liveExamTypes ?? []).map((e) => ({ id: e.examType, label: e.label })),
+      ]
+    : onlyTopicsWithReels
     ? [
         { id: 'ALL', label: 'All Studio Reels' },
         { id: 'IIT_JEE', label: 'IIT JEE' },
@@ -566,11 +587,14 @@ export default function TrendingReelsScreen() {
                       {item.title}
                     </AppText>
                     {item.keyTakeaway && (
-                      <BionicText
-                        text={item.keyTakeaway}
+                      <AppText
+                        variant="caption"
+                        tone="secondary"
                         numberOfLines={2}
                         style={{ fontSize: 12, lineHeight: 18, marginTop: 5 }}
-                      />
+                      >
+                        {item.keyTakeaway}
+                      </AppText>
                     )}
                   </Pressable>
 

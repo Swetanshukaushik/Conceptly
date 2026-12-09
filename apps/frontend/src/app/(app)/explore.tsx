@@ -8,7 +8,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueries } from '@tanstack/react-query';
 
 import { ScreenContainer } from '@/components/ui/ScreenContainer';
 import { AppHeader } from '@/components/ui/AppHeader';
@@ -16,12 +16,12 @@ import { AppText } from '@/components/ui/AppText';
 import { Loader } from '@/components/ui/Loader';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Icon } from '@/components/ui/Icon';
-import { ConstellationGraph } from '@/components/ui/ConstellationGraph';
 
 import { useAppStore } from '@/store/useAppStore';
 import { useTheme } from '@/app/providers/ThemeProvider';
 import { useChaptersBySubjectQuery } from '@/services/api/hooks/useChaptersBySubjectQuery';
 import { educationApi } from '@/services/api/educationApi';
+import { YouTubeCatalogScreen } from '@/components/youtube/YouTubeCatalogScreen';
 import {
   mockTopics,
   mockTopicDetails,
@@ -50,16 +50,22 @@ const STUDIO_MP4_TOPIC_IDS = new Set([
   'topic-ohms-law',
 ]);
 
-export default function ExploreScreen() {
+export default function ExploreRoute() {
+  const reelSource = useAppStore((s) => s.reelSource);
+  return reelSource === 'youtube' ? <YouTubeCatalogScreen /> : <ExploreScreen />;
+}
+
+function ExploreScreen() {
   const router = useRouter();
   const selectedSubjectId = useAppStore((s) => s.selectedSubjectId) ?? 'tech-sysdesign';
   const selectedExamType = useAppStore((s) => s.selectedExamType) ?? 'TECH_INTERVIEW';
   const setExamType = useAppStore((s) => s.setExamType);
   const setSubjectId = useAppStore((s) => s.setSubjectId);
   const viewMode = useAppStore((s) => s.viewMode);
-  const exploreLayoutMode = useAppStore((s) => s.exploreLayoutMode);
-  const setExploreLayoutMode = useAppStore((s) => s.setExploreLayoutMode);
-  const onlyTopicsWithReels = useAppStore((s) => s.onlyTopicsWithReels);
+  const mockOnlyTopicsWithReels = useAppStore((s) => s.onlyTopicsWithReels);
+  const isLive = useAppStore((s) => s.apiDataSource) === 'live';
+  // The "only topics with reels" switch narrows the bundled mock catalog; live data is always live-only.
+  const onlyTopicsWithReels = !isLive && mockOnlyTopicsWithReels;
   const { colors } = useTheme();
   const isDesktop = Platform.OS === 'web' && viewMode === 'desktop';
   const language = useAppStore((s) => s.language) ?? 'en';
@@ -86,6 +92,21 @@ export default function ExploreScreen() {
     }
   }, [selectedSubjectId]);
 
+  // Live: only exam types that really have published subjects.
+  const { data: liveExamTypes } = useQuery({
+    queryKey: ['explore-exam-types', 'live'],
+    queryFn: () => educationApi.getExamTypes(),
+    enabled: isLive,
+  });
+
+  useEffect(() => {
+    if (!isLive || !liveExamTypes || liveExamTypes.length === 0) return;
+    if (!liveExamTypes.some((e) => e.examType === selectedExamType)) {
+      setExamType(liveExamTypes[0].examType as any);
+      setActiveChapterId('ALL');
+    }
+  }, [isLive, liveExamTypes, selectedExamType, setExamType]);
+
   useEffect(() => {
     if (onlyTopicsWithReels && !EXAM_TYPES_WITH_REAL_REELS.has(selectedExamType)) {
       setExamType('IIT_JEE');
@@ -96,9 +117,15 @@ export default function ExploreScreen() {
   }, [onlyTopicsWithReels, selectedExamType, setExamType, setSubjectId]);
 
   const { data: trackSubjects } = useQuery({
-    queryKey: ['explore-subjects', selectedExamType, onlyTopicsWithReels],
+    queryKey: ['explore-subjects', selectedExamType, onlyTopicsWithReels, isLive],
     queryFn: async () => {
       if (selectedExamType === 'SCHOOL') {
+        if (isLive) {
+          // Every live class contributes its subjects (e.g. Class 6 Science and Class 10 Maths).
+          const classes = await educationApi.getClasses();
+          const perClass = await Promise.all(classes.map((c) => educationApi.getSubjectsByClass(c.id)));
+          return perClass.flat();
+        }
         return educationApi.getSubjectsByClass(10);
       }
       return educationApi.getSubjectsByExamType(selectedExamType);
@@ -144,6 +171,8 @@ export default function ExploreScreen() {
       }));
     }
 
+    if (isLive) return [];
+
     const rawPrimary =
       selectedExamType === 'SCHOOL'
         ? (mockSubjectsByClass[10] ?? [])
@@ -157,7 +186,7 @@ export default function ExploreScreen() {
       id: s.id,
       name: (s.label as any)?.[language] || (s.label as any)?.en || s.id,
     }));
-  }, [trackSubjects, selectedExamType, language, onlyTopicsWithReels]);
+  }, [trackSubjects, selectedExamType, language, onlyTopicsWithReels, isLive]);
 
   const enrichTopic = (t: {
     id: string;
@@ -166,6 +195,24 @@ export default function ExploreScreen() {
     reelCount: number;
     chapterId?: string;
   }) => {
+    if (isLive) {
+      // Live: only what the backend told us, nothing borrowed from the bundled mock catalog.
+      const chapter = chapters?.find((c) => c.id === t.chapterId);
+      return {
+        ...t,
+        chapterId: t.chapterId ?? '',
+        reelCount: t.reelCount || 0,
+        subjectName: '',
+        chapterTitle: chapter
+          ? typeof chapter.title === 'object'
+            ? (chapter.title[language] ?? chapter.title.en)
+            : chapter.title
+          : '',
+        summary: '',
+        firstReelId: undefined as string | undefined,
+        hasStudioMp4: false,
+      };
+    }
     const detail = mockTopicDetails.find((d) => d.id === t.id);
     const topicReels = mockReels.filter((r) => r.topicId === t.id);
     const firstReel = topicReels[0];
@@ -187,9 +234,27 @@ export default function ExploreScreen() {
     };
   };
 
+  // Live: topics (with at least one reel) per chapter, straight from the backend.
+  const liveTopicQueries = useQueries({
+    queries: (isLive ? (chapters ?? []) : []).map((c) => ({
+      queryKey: ['explore-live-topics', c.id],
+      queryFn: () => educationApi.getTopicsByChapter(c.id),
+    })),
+  });
+  const liveTopics = useMemo(
+    () => liveTopicQueries.flatMap((q) => q.data ?? []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [liveTopicQueries.map((q) => q.dataUpdatedAt).join(',')]
+  );
+
   // Topics for the active subject (all modules or specific module)
   const subjectTopics = useMemo(() => {
     if (!chapters || chapters.length === 0) return [];
+    if (isLive) {
+      return liveTopics
+        .filter((t) => activeChapterId === 'ALL' || t.chapterId === activeChapterId)
+        .map((t) => enrichTopic(t));
+    }
     const validChapterIds =
       activeChapterId === 'ALL'
         ? new Set(chapters.map((c) => c.id))
@@ -201,19 +266,24 @@ export default function ExploreScreen() {
         (!onlyTopicsWithReels || TOPICS_WITH_REAL_REELS.has(t.id))
     );
     return matched.map((t) => enrichTopic(t));
-  }, [chapters, activeChapterId, onlyTopicsWithReels]);
+  }, [chapters, activeChapterId, onlyTopicsWithReels, isLive, liveTopics]);
 
   const isFiltering = searchQuery.trim().length > 0 || onlyStudioHd;
 
   const filteredResults = useMemo(() => {
     if (!isFiltering) return [];
     const q = searchQuery.toLowerCase().trim();
-    const pool = mockTopicDetails.length > 0 ? mockTopicDetails : mockTopics;
+    // Live: search only the live topics of the current subject.
+    const pool: any[] = isLive
+      ? liveTopics
+      : mockTopicDetails.length > 0
+      ? mockTopicDetails
+      : mockTopics;
 
     return pool
       .map((item) => enrichTopic(item))
       .filter((node) => {
-        if ((onlyStudioHd || onlyTopicsWithReels) && !node.hasStudioMp4) return false;
+        if (!isLive && (onlyStudioHd || onlyTopicsWithReels) && !node.hasStudioMp4) return false;
         if (!q) return true;
         return (
           node.title.toLowerCase().includes(q) ||
@@ -222,13 +292,16 @@ export default function ExploreScreen() {
           node.summary.toLowerCase().includes(q)
         );
       });
-  }, [searchQuery, onlyStudioHd, onlyTopicsWithReels, isFiltering]);
+  }, [searchQuery, onlyStudioHd, onlyTopicsWithReels, isFiltering, isLive, liveTopics]);
 
   const visibleDomains = useMemo(() => {
+    if (isLive) {
+      return (liveExamTypes ?? []).map((e) => ({ id: e.examType, label: e.label }));
+    }
     return onlyTopicsWithReels
       ? DOMAINS.filter((d) => EXAM_TYPES_WITH_REAL_REELS.has(d.id))
       : DOMAINS;
-  }, [onlyTopicsWithReels]);
+  }, [onlyTopicsWithReels, isLive, liveExamTypes]);
 
   const activeChapter = chapters?.find((c) => c.id === activeChapterId);
   const activeSubject = availableSubjects.find((s) => s.id === activeSubjectId);
@@ -423,6 +496,7 @@ export default function ExploreScreen() {
           style={{ flexGrow: 0 }}
           contentContainerStyle={styles.domainStrip}
         >
+          {!isLive && (
           <Pressable
             onPress={() => setOnlyStudioHd((prev) => !prev)}
             style={[
@@ -443,6 +517,7 @@ export default function ExploreScreen() {
               🎬 Physics HD Reels
             </AppText>
           </Pressable>
+          )}
 
           {visibleDomains.map((dm) => {
             const isSelected = !onlyStudioHd && selectedExamType === dm.id;
@@ -453,6 +528,7 @@ export default function ExploreScreen() {
                   setOnlyStudioHd(false);
                   setExamType(dm.id);
                   setActiveChapterId('ALL');
+                  if (isLive) return; // live subjects load for the new exam type and the effect above picks the first
                   const rawSubs =
                     dm.id === 'SCHOOL'
                       ? mockSubjectsByClass[10]
@@ -673,107 +749,14 @@ export default function ExploreScreen() {
                 {subjectTopics.length === 1 ? 'topic' : 'topics'} available
               </AppText>
             </View>
-
-            <View
-              style={[
-                styles.viewToggle,
-                {
-                  backgroundColor: colors.surface,
-                  borderColor: colors.border,
-                },
-              ]}
-            >
-              <Pressable
-                onPress={() => setExploreLayoutMode('grid')}
-                style={[
-                  styles.viewToggleBtn,
-                  {
-                    backgroundColor:
-                      exploreLayoutMode === 'grid'
-                        ? colors.primary
-                        : 'transparent',
-                  },
-                ]}
-              >
-                <Icon
-                  name="grid-outline"
-                  size={13}
-                  color={
-                    exploreLayoutMode === 'grid'
-                      ? colors.textInverse
-                      : colors.textSecondary
-                  }
-                />
-                <AppText
-                  variant="micro"
-                  style={{
-                    fontWeight: '700',
-                    color:
-                      exploreLayoutMode === 'grid'
-                        ? colors.textInverse
-                        : colors.textSecondary,
-                  }}
-                >
-                  Cards
-                </AppText>
-              </Pressable>
-
-              <Pressable
-                onPress={() => setExploreLayoutMode('constellation')}
-                style={[
-                  styles.viewToggleBtn,
-                  {
-                    backgroundColor:
-                      exploreLayoutMode === 'constellation'
-                        ? colors.primary
-                        : 'transparent',
-                  },
-                ]}
-              >
-                <Icon
-                  name="git-network"
-                  size={13}
-                  color={
-                    exploreLayoutMode === 'constellation'
-                      ? colors.textInverse
-                      : colors.textSecondary
-                  }
-                />
-                <AppText
-                  variant="micro"
-                  style={{
-                    fontWeight: '700',
-                    color:
-                      exploreLayoutMode === 'constellation'
-                        ? colors.textInverse
-                        : colors.textSecondary,
-                  }}
-                >
-                  Path
-                </AppText>
-              </Pressable>
-            </View>
           </View>
 
-          {/* Topic Cards or Clean Learning Path */}
+          {/* Topic Cards List */}
           <View className="mt-1 mb-8">
-            { subjectTopics.length === 0 ? (
+            {subjectTopics.length === 0 ? (
               <EmptyState
                 title="No topics in this module"
                 description="Select another module above to view visual lessons."
-              />
-            ) : exploreLayoutMode === 'constellation' ? (
-              <ConstellationGraph
-                topics={subjectTopics}
-                chapterTitle={
-                  activeChapterId === 'ALL'
-                    ? (activeSubject?.name ?? 'Learning Path')
-                    : activeChapter
-                    ? typeof activeChapter.title === 'object'
-                      ? (activeChapter.title[language] ?? activeChapter.title.en)
-                      : activeChapter.title
-                    : 'Learning Path'
-                }
               />
             ) : (
               <View
@@ -851,21 +834,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: 4,
     marginBottom: 10,
-  },
-  viewToggle: {
-    flexDirection: 'row',
-    borderRadius: 10,
-    padding: 2,
-    borderWidth: 1,
-    gap: 2,
-  },
-  viewToggleBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 8,
   },
   resultsTopRow: {
     flexDirection: 'row',

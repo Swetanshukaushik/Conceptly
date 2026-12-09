@@ -38,8 +38,9 @@ export function NeuralOmnibar() {
   const setTheme = useAppStore((s) => s.setTheme);
   const toggleCaptions = useAppStore((s) => s.toggleCaptions);
   const captionsEnabled = useAppStore((s) => s.captionsEnabled);
-  const setExploreLayoutMode = useAppStore((s) => s.setExploreLayoutMode);
-  const onlyTopicsWithReels = useAppStore((s) => s.onlyTopicsWithReels);
+  const mockOnlyTopicsWithReels = useAppStore((s) => s.onlyTopicsWithReels);
+  const isLive = useAppStore((s) => s.apiDataSource) === 'live';
+  const onlyTopicsWithReels = !isLive && mockOnlyTopicsWithReels;
 
   const isDesktop = Platform.OS === 'web' && viewMode === 'desktop';
 
@@ -72,7 +73,8 @@ export function NeuralOmnibar() {
   const allCommands = useMemo<OmnibarCommand[]>(() => {
     const topicMap = new Map<string, { id: string; title: string; subtitle: string; diff: string }>();
 
-    mockTopicDetails.forEach((t) => {
+    // Live: the palette only offers commands; topics come from the live Explore screen, never the bundled mock catalog.
+    (isLive ? [] : mockTopicDetails).forEach((t) => {
       if (onlyTopicsWithReels && !TOPICS_WITH_REAL_REELS.has(t.id)) return;
       topicMap.set(t.id, {
         id: t.id,
@@ -82,7 +84,7 @@ export function NeuralOmnibar() {
       });
     });
 
-    mockTopics.forEach((t) => {
+    (isLive ? [] : mockTopics).forEach((t) => {
       if (onlyTopicsWithReels && !TOPICS_WITH_REAL_REELS.has(t.id)) return;
       if (!topicMap.has(t.id)) {
         topicMap.set(t.id, {
@@ -108,19 +110,6 @@ export function NeuralOmnibar() {
     }));
 
     const sysCommands: OmnibarCommand[] = [
-      {
-        id: 'sys-constellation',
-        category: 'SYSTEM COMMAND',
-        title: 'Open Neural Knowledge Constellation Map',
-        subtitle: 'Navigate curriculum as a connected prerequisite skill graph',
-        badge: '2040 GRAPH',
-        icon: 'git-network',
-        onExecute: () => {
-          setExploreLayoutMode('constellation');
-          setOpen(false);
-          router.push('/explore');
-        },
-      },
       {
         id: 'sys-captions',
         category: 'SYSTEM COMMAND',
@@ -163,8 +152,8 @@ export function NeuralOmnibar() {
   }, [
     captionsEnabled,
     onlyTopicsWithReels,
+    isLive,
     router,
-    setExploreLayoutMode,
     setOpen,
     setTheme,
     toggleCaptions,

@@ -81,9 +81,20 @@ export default function ProfileScreen() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
+  const reelSource = useAppStore((s) => s.reelSource);
+  const setReelSource = useAppStore((s) => s.setReelSource);
+  const isYoutubeMode = reelSource === 'youtube';
+
   const handleToggleApiSource = (source: 'mock' | 'live') => {
     setApiDataSource(source);
+    setReelSource('conceptly');
     queryClient.invalidateQueries();
+  };
+
+  // YouTube mode keeps the current backend choice: Live fetches the newest catalog from the API,
+  // Offline uses the copy bundled with the app.
+  const handleSelectYoutubeMode = () => {
+    setReelSource('youtube');
   };
 
   const handleToggleOnlyTopicsWithReels = (enabled: boolean) => {
@@ -407,7 +418,11 @@ export default function ProfileScreen() {
               style={[
                 styles.syncBadge,
                 {
-                  backgroundColor: apiDataSource === 'live' ? colors.successSoft : colors.surfaceSubtle,
+                  backgroundColor: isYoutubeMode
+                    ? colors.dangerSoft
+                    : apiDataSource === 'live'
+                    ? colors.successSoft
+                    : colors.surfaceSubtle,
                 },
               ]}
             >
@@ -415,34 +430,43 @@ export default function ProfileScreen() {
                 variant="micro"
                 style={{
                   fontWeight: '700',
-                  color: apiDataSource === 'live' ? colors.successText : colors.textMuted,
+                  color: isYoutubeMode
+                    ? colors.dangerText
+                    : apiDataSource === 'live'
+                    ? colors.successText
+                    : colors.textMuted,
                 }}
               >
-                {apiDataSource === 'live' ? '● LIVE REST API' : '● MOCK ENGINE'}
+                {isYoutubeMode ? '● YOUTUBE MODE' : apiDataSource === 'live' ? '● LIVE REST API' : '● MOCK ENGINE'}
               </AppText>
             </View>
           </View>
 
           <AppText variant="caption" tone="secondary" style={{ marginBottom: 16 }}>
-            {apiDataSource === 'live'
+            {isYoutubeMode
+              ? `Showing the best curated YouTube videos for each topic (NCERT Class 12 Physics), with notes and a quiz. Catalog source: ${
+                  apiDataSource === 'live' ? 'live backend' : 'bundled offline copy'
+                }.`
+              : apiDataSource === 'live'
               ? 'Connected to live Render cloud backend (https://conceptly-api.onrender.com/v1) backed by Supabase PostgreSQL.'
               : 'Serving rich offline mock datasets. Instant and works without internet.'}
           </AppText>
 
-          <View style={styles.langRow}>
+          <View style={[styles.langRow, { flexWrap: 'wrap' }]}>
             <Pressable
               onPress={() => handleToggleApiSource('mock')}
               style={[
                 styles.langButton,
                 {
-                  backgroundColor: apiDataSource === 'mock' ? colors.primary : colors.surface,
-                  borderColor: apiDataSource === 'mock' ? colors.primary : colors.border,
+                  minWidth: 110,
+                  backgroundColor: !isYoutubeMode && apiDataSource === 'mock' ? colors.primary : colors.surface,
+                  borderColor: !isYoutubeMode && apiDataSource === 'mock' ? colors.primary : colors.border,
                 },
               ]}
             >
               <AppText
                 variant="bodyMedium"
-                tone={apiDataSource === 'mock' ? 'inverse' : 'default'}
+                tone={!isYoutubeMode && apiDataSource === 'mock' ? 'inverse' : 'default'}
                 style={{ fontWeight: '700' }}
               >
                 🧪 Offline Mock
@@ -454,23 +478,46 @@ export default function ProfileScreen() {
               style={[
                 styles.langButton,
                 {
-                  backgroundColor: apiDataSource === 'live' ? colors.primary : colors.surface,
-                  borderColor: apiDataSource === 'live' ? colors.primary : colors.border,
+                  minWidth: 110,
+                  backgroundColor: !isYoutubeMode && apiDataSource === 'live' ? colors.primary : colors.surface,
+                  borderColor: !isYoutubeMode && apiDataSource === 'live' ? colors.primary : colors.border,
                 },
               ]}
             >
               <AppText
                 variant="bodyMedium"
-                tone={apiDataSource === 'live' ? 'inverse' : 'default'}
+                tone={!isYoutubeMode && apiDataSource === 'live' ? 'inverse' : 'default'}
                 style={{ fontWeight: '700' }}
               >
                 🌐 Live Backend
               </AppText>
             </Pressable>
+
+            <Pressable
+              onPress={handleSelectYoutubeMode}
+              accessibilityLabel="YouTube mode"
+              style={[
+                styles.langButton,
+                {
+                  minWidth: 110,
+                  backgroundColor: isYoutubeMode ? '#FF0000' : colors.surface,
+                  borderColor: isYoutubeMode ? '#FF0000' : colors.border,
+                },
+              ]}
+            >
+              <AppText
+                variant="bodyMedium"
+                tone={isYoutubeMode ? 'inverse' : 'default'}
+                style={{ fontWeight: '700' }}
+              >
+                ▶ YouTube
+              </AppText>
+            </Pressable>
           </View>
         </AppCard>
 
-        {/* 🎬 Only Show Topics With Reels Option */}
+        {/* 🎬 Only Show Topics With Reels Option (mock catalog only; live mode is always live-only) */}
+        {apiDataSource !== 'live' && (
         <AppCard tone="default" style={{ marginTop: 12 }}>
           <View style={styles.accountRow}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
@@ -546,6 +593,7 @@ export default function ProfileScreen() {
             </Pressable>
           </View>
         </AppCard>
+        )}
       </View>
 
       {/* Target Domain Switcher */}

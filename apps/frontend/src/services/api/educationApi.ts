@@ -116,6 +116,18 @@ function mapChapterResponse(item: any): ChapterDto {
   };
 }
 
+/**
+ * Live-mode filter: keep a row unless the backend reports a count of zero for it
+ * (e.g. a subject with no chapters, a chapter with no topics, a topic with no reels).
+ * Rows that carry no count at all are kept.
+ */
+function hasLiveContent(countKey: string) {
+  return (item: any): boolean => {
+    const count = item?.[countKey];
+    return typeof count === 'number' ? count > 0 : true;
+  };
+}
+
 function resolveTopicMetadata(topicId: string) {
   const detail = mockTopicDetails.find((t) => t.id === topicId);
   if (detail) {
@@ -197,6 +209,8 @@ export function isMockMode(): boolean {
 }
 
 export function isOnlyTopicsWithReels(): boolean {
+  // The "only topics with reels" switch narrows the bundled mock catalog; live mode never uses it.
+  if (!isMockMode()) return false;
   try {
     return Boolean(useAppStore.getState().onlyTopicsWithReels);
   } catch {
@@ -299,11 +313,28 @@ export const educationApi = {
       return allExamTypes;
     }
 
+    // Live: the backend lists every exam type it knows; keep only those with real subjects.
     const response = await apiGet<any[]>('/v1/curriculum/exam-types');
-    return response.map((item) => ({
+    const candidates = response.map((item) => ({
       examType: item.id || item.examType,
       label: item.label,
     }));
+    const withContent = await Promise.all(
+      candidates.map(async (item) => {
+        try {
+          const subjects =
+            item.examType === 'SCHOOL'
+              ? (await this.getClasses()).length > 0
+                ? [item]
+                : []
+              : await this.getSubjectsByExamType(item.examType);
+          return subjects.length > 0 ? item : null;
+        } catch {
+          return null;
+        }
+      })
+    );
+    return withContent.filter((item): item is NonNullable<typeof item> => item !== null);
   },
 
   async getFlashcardsByTopic(topicId: string): Promise<FlashcardDto[]> {
@@ -342,7 +373,7 @@ export const educationApi = {
       console.warn('[educationApi] Live getFlashcardsByTopic failed, checking offline cache:', e);
       const cached = await offlineCache.get<FlashcardDto[]>(`flashcards:${topicId}`);
       if (cached && cached.length > 0) return cached;
-      return mockFlashcards[topicId] ?? [];
+      throw e;
     }
   },
 
@@ -357,66 +388,66 @@ export const educationApi = {
       return mockClasses;
     }
 
+    // Live: the backend pads the class list (6-10) even where nothing is published, so
+    // keep only classes that really have at least one subject with content.
     const response = await apiGet<Array<{ classLevel: number }>>('/v1/curriculum/classes');
-    return response.map(mapClassLevelResponse);
+    const levels = response.map(mapClassLevelResponse);
+    const withContent = await Promise.all(
+      levels.map(async (level) => {
+        try {
+          const subjects = await this.getSubjectsByClass(level.id);
+          return subjects.length > 0 ? level : null;
+        } catch {
+          return null;
+        }
+      })
+    );
+    return withContent.filter((level): level is ClassLevelDto => level !== null);
   },
 
   async getSubjectsByClass(classId: number): Promise<SubjectDto[]> {
-    const rawSubjects = mockSubjectsByClass[classId] ?? mockSubjectsByClass[10] ?? [];
-    const localSubjects = isOnlyTopicsWithReels()
-      ? rawSubjects.filter((s) => SUBJECTS_WITH_REAL_REELS.has(s.id))
-      : rawSubjects;
     if (isMockMode()) {
       await sleep(100);
-      return localSubjects;
+      const rawSubjects = mockSubjectsByClass[classId] ?? mockSubjectsByClass[10] ?? [];
+      return isOnlyTopicsWithReels()
+        ? rawSubjects.filter((s) => SUBJECTS_WITH_REAL_REELS.has(s.id))
+        : rawSubjects;
     }
 
-    try {
-      const response = await apiGet<Array<{ id: string; name: string }>>(
-        `/v1/curriculum/classes/${classId}/subjects`
-      );
-      const mapped = response.map(mapSubjectResponse);
-      const seen = new Set(localSubjects.map((s) => s.id));
-      return [...localSubjects, ...mapped.filter((m) => !seen.has(m.id))];
-    } catch {
-      return localSubjects;
-    }
+    const response = await apiGet<Array<{ id: string; name: string; chapterCount?: number }>>(
+      `/v1/curriculum/classes/${classId}/subjects`
+    );
+    return response.filter(hasLiveContent('chapterCount')).map(mapSubjectResponse);
   },
 
   async getSubjectsByExamType(examType: string): Promise<SubjectDto[]> {
-    const rawSubjects = mockSubjectsByExamType[examType] ?? [];
-    let localSubjects = isOnlyTopicsWithReels()
-      ? rawSubjects.filter((s) => SUBJECTS_WITH_REAL_REELS.has(s.id))
-      : rawSubjects;
-    if (isOnlyTopicsWithReels() && localSubjects.length === 0) {
-      localSubjects = Object.values(mockSubjectsByExamType)
-        .flat()
-        .filter((s) => SUBJECTS_WITH_REAL_REELS.has(s.id));
-    }
     if (isMockMode()) {
       await sleep(100);
+      const rawSubjects = mockSubjectsByExamType[examType] ?? [];
+      let localSubjects = isOnlyTopicsWithReels()
+        ? rawSubjects.filter((s) => SUBJECTS_WITH_REAL_REELS.has(s.id))
+        : rawSubjects;
+      if (isOnlyTopicsWithReels() && localSubjects.length === 0) {
+        localSubjects = Object.values(mockSubjectsByExamType)
+          .flat()
+          .filter((s) => SUBJECTS_WITH_REAL_REELS.has(s.id));
+      }
       return localSubjects;
     }
 
-    try {
-      const response = await apiGet<Array<{ id: string; name: string }>>(
-        `/v1/curriculum/exam-types/${examType}/subjects`
-      );
-      const mapped = response.map(mapSubjectResponse);
-      if (localSubjects.length > 0) return localSubjects;
-      return mapped;
-    } catch {
-      return localSubjects;
-    }
+    const response = await apiGet<Array<{ id: string; name: string; chapterCount?: number }>>(
+      `/v1/curriculum/exam-types/${examType}/subjects`
+    );
+    return response.filter(hasLiveContent('chapterCount')).map(mapSubjectResponse);
   },
 
   async getChaptersBySubject(subjectId: string): Promise<ChapterDto[]> {
-    const rawChapters = mockChaptersBySubject[subjectId] ?? [];
-    const localChapters = isOnlyTopicsWithReels()
-      ? rawChapters.filter((c) => CHAPTERS_WITH_REAL_REELS.has(c.id))
-      : rawChapters;
     if (isMockMode()) {
       await sleep(100);
+      const rawChapters = mockChaptersBySubject[subjectId] ?? [];
+      const localChapters = isOnlyTopicsWithReels()
+        ? rawChapters.filter((c) => CHAPTERS_WITH_REAL_REELS.has(c.id))
+        : rawChapters;
       if (isOnlyTopicsWithReels()) {
         return localChapters.length > 0
           ? localChapters
@@ -429,26 +460,19 @@ export const educationApi = {
         : (mockChaptersBySubject['math-10'] ?? []);
     }
 
-    try {
-      const response = await apiGet<Array<{ id: string; subjectId: string; title: string }>>(
-        `/v1/curriculum/subjects/${subjectId}/chapters`
-      );
-      if (localChapters.length > 0) return localChapters;
-      return response.map(mapChapterResponse);
-    } catch {
-      return localChapters.length > 0
-        ? localChapters
-        : (mockChaptersBySubject['math-10'] ?? []);
-    }
+    const response = await apiGet<
+      Array<{ id: string; subjectId: string; title: string; topicCount?: number }>
+    >(`/v1/curriculum/subjects/${subjectId}/chapters`);
+    return response.filter(hasLiveContent('topicCount')).map(mapChapterResponse);
   },
 
   async getTopicsByChapter(chapterId: string): Promise<TopicDto[]> {
-    const rawTopics = mockTopics.filter((topic) => topic.chapterId === chapterId);
-    const localTopics = isOnlyTopicsWithReels()
-      ? rawTopics.filter((topic) => TOPICS_WITH_REAL_REELS.has(topic.id))
-      : rawTopics;
     if (isMockMode()) {
       await sleep(100);
+      const rawTopics = mockTopics.filter((topic) => topic.chapterId === chapterId);
+      const localTopics = isOnlyTopicsWithReels()
+        ? rawTopics.filter((topic) => TOPICS_WITH_REAL_REELS.has(topic.id))
+        : rawTopics;
       if (localTopics.length > 0) return localTopics;
       if (isOnlyTopicsWithReels()) {
         return mockTopics.filter((topic) => TOPICS_WITH_REAL_REELS.has(topic.id));
@@ -456,14 +480,9 @@ export const educationApi = {
       return mockTopics.slice(0, 3);
     }
 
-    try {
-      const liveTopics = await apiGet<TopicDto[]>(`/v1/curriculum/chapters/${chapterId}/topics`);
-      if (localTopics.length > 0) return localTopics;
-      return liveTopics;
-    } catch {
-      if (localTopics.length > 0) return localTopics;
-      return mockTopics.slice(0, 3);
-    }
+    // Live: a topic without a published reel is not "live" yet, so hide it.
+    const liveTopics = await apiGet<TopicDto[]>(`/v1/curriculum/chapters/${chapterId}/topics`);
+    return liveTopics.filter(hasLiveContent('reelCount'));
   },
 
   async getTopicById(topicId: string): Promise<TopicDetailDto> {
@@ -500,35 +519,20 @@ export const educationApi = {
       console.warn('[educationApi] Live getTopicById failed, checking offline cache:', e);
       const cached = await offlineCache.get<TopicDetailDto>(`topic:${topicId}`);
       if (cached) return cached;
-
-      const fallback = mockTopicDetails.find((t) => t.id === topicId);
-      if (fallback) return fallback;
-
-      const meta = resolveTopicMetadata(topicId);
-      return {
-        id: meta.id,
-        title: meta.title,
-        difficulty: meta.difficulty,
-        chapterId: meta.chapterId,
-        reelCount: 2,
-        chapter: { id: meta.chapterId, title: meta.chapterTitle },
-        subject: { id: meta.subjectId, name: meta.subjectName, classLevel: 0 },
-        cheatSheetSummary: meta.notes,
-      };
+      throw e;
     }
   },
 
   async getReelsByTopic(topicId: string): Promise<ReelDto[]> {
-    // Always prioritize locally rendered Studio reels (e.g., /physics_reels/*.mp4) in both mock & live modes
-    const studioReels = mockReels.filter(
-      (reel) => reel.topicId === topicId && reel.videoUrl.startsWith('/physics_reels/')
-    );
-    if (studioReels.length > 0) {
-      offlineCache.set(`reels:${topicId}`, studioReels);
-      return studioReels;
-    }
-
     if (isMockMode()) {
+      // Prioritize locally rendered Studio reels (e.g., /physics_reels/*.mp4) in mock mode only
+      const studioReels = mockReels.filter(
+        (reel) => reel.topicId === topicId && reel.videoUrl.startsWith('/physics_reels/')
+      );
+      if (studioReels.length > 0) {
+        offlineCache.set(`reels:${topicId}`, studioReels);
+        return studioReels;
+      }
       await sleep(200);
       const filtered = mockReels.filter((reel) => reel.topicId === topicId);
       if (filtered.length > 0) {
@@ -588,43 +592,18 @@ export const educationApi = {
       console.warn('[educationApi] Live getReelsByTopic failed, checking offline cache:', e);
       const cached = await offlineCache.get<ReelDto[]>(`reels:${topicId}`);
       if (cached && cached.length > 0) return cached;
-
-      const filtered = mockReels.filter((reel) => reel.topicId === topicId);
-      if (filtered.length > 0) return filtered;
-
-      const meta = resolveTopicMetadata(topicId);
-      return [
-        {
-          id: `reel-${topicId}-1`,
-          title: `${meta.title}: Core Concept & Breakdown`,
-          videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-          durationSec: 52,
-          topicId,
-          topic: { id: topicId, title: meta.title, difficulty: meta.difficulty },
-          chapter: { id: meta.chapterId, title: meta.chapterTitle },
-          subject: { id: meta.subjectId, name: meta.subjectName, classLevel: 0 },
-          keyTakeaway: meta.notes[0],
-          summaryNotes: meta.notes,
-          architectureDiagram: `  [ ${meta.title.toUpperCase().slice(0, 32)} ]\n          │\n          ├──► Input & Context Analysis\n          ├──► Core Transformation & Trade-offs\n          └──► Verified Solution & Optimal Bounds`,
-          interviewPitch: `When discussing ${meta.title}, I evaluate the primary invariants and trade-offs before jumping to conclusions, ensuring a systematic and structured solution.`,
-          pitfalls: [
-            `DON'T overlook boundary conditions or extreme edge cases when analyzing ${meta.title}.`,
-            "DON'T skip verifying assumptions before executing your solution.",
-          ],
-        },
-      ];
+      throw e;
     }
   },
 
   async getReelById(reelId: string): Promise<ReelDto> {
-    const studioReel = mockReels.find(
-      (r) => r.id === reelId && r.videoUrl.startsWith('/physics_reels/')
-    );
-    if (studioReel) {
-      return studioReel;
-    }
-
     if (isMockMode()) {
+      const studioReel = mockReels.find(
+        (r) => r.id === reelId && r.videoUrl.startsWith('/physics_reels/')
+      );
+      if (studioReel) {
+        return studioReel;
+      }
       await sleep(150);
       const reel = mockReels.find((r) => r.id === reelId);
       if (reel) return reel;
@@ -731,41 +710,9 @@ export const educationApi = {
 
     const cached = await offlineCache.get<QuizDto>(`quiz:${topicId}`);
     if (cached && cached.questions && cached.questions.length > 0) return cached;
-    if (mockQuizzes[topicId]) return mockQuizzes[topicId];
 
-    const topic =
-      mockTopicDetails.find((t) => t.id === topicId) ??
-      mockTopics.find((t) => t.id === topicId);
-    return {
-      topicId,
-      topicTitle: topic?.title ?? 'Topic Practice Quiz',
-      questions: [
-        {
-          id: `q-${topicId}-1`,
-          text: `Which statement best describes the fundamental principle of "${topic?.title ?? 'this topic'}"?`,
-          options: [
-            { id: 'opt-a', text: 'It defines the core underlying law with verified proofs.' },
-            { id: 'opt-b', text: 'It is only applicable in arbitrary edge cases.' },
-            { id: 'opt-c', text: 'It contradicts earlier classical models.' },
-            { id: 'opt-d', text: 'None of the above.' },
-          ],
-          correctOptionId: 'opt-a',
-          topicId,
-        },
-        {
-          id: `q-${topicId}-2`,
-          text: 'How is this concept applied in exam problem solving?',
-          options: [
-            { id: 'opt-a', text: 'By memorizing formula without derivation.' },
-            { id: 'opt-b', text: 'Through step-by-step logical substitution.' },
-            { id: 'opt-c', text: 'By guessing options.' },
-            { id: 'opt-d', text: 'Only in advanced research.' },
-          ],
-          correctOptionId: 'opt-b',
-          topicId,
-        },
-      ],
-    };
+    // Live: no quiz published for this topic. The quiz screen shows its "no questions" state.
+    return { topicId, topicTitle: '', questions: [] };
   },
 
   async submitQuiz(
@@ -809,29 +756,11 @@ export const educationApi = {
       };
     }
 
-    try {
-      return await apiPost<QuizSubmissionResultDto>(`/v1/topics/${topicId}/quiz/submit`, {
-        topicId,
-        answers,
-      });
-    } catch (e) {
-      console.warn('[educationApi] Live submitQuiz failed, fallback to local scoring:', e);
-      return {
-        topicId,
-        totalQuestions: answers.length,
-        correctCount: answers.length,
-        scorePercent: 100,
-        passed: true,
-        results: answers.map((a) => ({
-          questionId: a.questionId,
-          selectedOptionId: a.selectedOptionId,
-          correctOptionId: a.selectedOptionId,
-          isCorrect: true,
-          explanation: 'Score recorded locally.',
-        })),
-        progressUpdated: true,
-      };
-    }
+    // Live: never fabricate a score; a failed submission must surface as an error.
+    return apiPost<QuizSubmissionResultDto>(`/v1/topics/${topicId}/quiz/submit`, {
+      topicId,
+      answers,
+    });
   },
 
   async getHomeFeed(examType?: string, classLevel?: number): Promise<HomeFeedDto> {
@@ -934,13 +863,12 @@ export const educationApi = {
       const query = params.toString() ? `?${params.toString()}` : '';
       const res = await apiGet<HomeFeedDto>(`/v1/feed${query}`);
       if (res) {
-        if (!res.trendingReels || res.trendingReels.length === 0) {
-          res.trendingReels = getMockCommunityReelFeed({
-            sortBy: 'trending',
-            timeWindow: '24h',
-            onlyRealReels: onlyReels,
-          }).items.slice(0, 6);
-        }
+        // Hide topics that have no published reel yet.
+        const live = (topics?: TopicDetailDto[]) => (topics ?? []).filter(hasLiveContent('reelCount'));
+        res.continueLearning = live(res.continueLearning);
+        res.recommended = live(res.recommended);
+        res.quickRevision = live(res.quickRevision);
+        res.trendingReels = res.trendingReels ?? [];
         offlineCache.set(cacheKey, res);
       }
       return res;
@@ -948,10 +876,7 @@ export const educationApi = {
       console.warn('[educationApi] Live getHomeFeed failed, checking offline cache:', e);
       const cached = await offlineCache.get<HomeFeedDto>(cacheKey);
       if (cached) return cached;
-      return {
-        ...mockHomeFeed,
-        trendingReels: mockTrendingReels.slice(0, 6),
-      };
+      throw e;
     }
   },
 
@@ -966,12 +891,16 @@ export const educationApi = {
       const state = useAppStore.getState();
       const likedReels = state.likedReels ?? {};
       const watchedReels = state.watchedReels ?? {};
+      // Live: the store's bookmark list is seeded with bundled mock data, so trust the server's flag.
+      const mock = isMockMode();
       const bookmarks = state.userBookmarks ?? [];
       return {
         ...feed,
         items: feed.items.map((item) => {
           const isLiked = Boolean(likedReels[item.id]);
-          const isBookmarked = bookmarks.some((b) => b.reelId === item.id || b.topicId === item.topicId);
+          const isBookmarked = mock
+            ? bookmarks.some((b) => b.reelId === item.id || b.topicId === item.topicId)
+            : Boolean(item.viewerState?.isBookmarked);
           const isWatched = Boolean(watchedReels[item.id]);
           return {
             ...item,
@@ -1012,26 +941,16 @@ export const educationApi = {
       if (query?.cursor) params.append('cursor', query.cursor);
 
       const res = await apiGet<CommunityReelFeedResponseDto>(`/v1/feed/trending?${params.toString()}`);
-      if (res && res.items && res.items.length > 0) {
-        const enriched = enrichViewerState(res);
-        offlineCache.set(cacheKey, enriched);
-        return enriched;
-      }
+      // An empty live result is a valid answer: show nothing rather than mock reels.
+      const enriched = enrichViewerState(res);
+      offlineCache.set(cacheKey, enriched);
+      return enriched;
     } catch (e) {
-      console.warn('[educationApi] Live getTrendingReels failed, using fallback:', e);
+      console.warn('[educationApi] Live getTrendingReels failed, checking offline cache:', e);
+      const cached = await offlineCache.get<CommunityReelFeedResponseDto>(cacheKey);
+      if (cached) return enrichViewerState(cached);
+      throw e;
     }
-
-    const cached = await offlineCache.get<CommunityReelFeedResponseDto>(cacheKey);
-    if (cached) return enrichViewerState(cached);
-
-    return enrichViewerState(
-      getMockCommunityReelFeed({
-        sortBy,
-        timeWindow,
-        examType,
-        onlyRealReels: onlyReels,
-      })
-    );
   },
 
   async engageWithReel(reelId: string, action: ReelEngageActionType): Promise<ReelEngageResponseDto> {
@@ -1039,31 +958,25 @@ export const educationApi = {
       useAppStore.getState().toggleReelLike(reelId);
     }
 
-    const state = useAppStore.getState();
-    const isLiked = Boolean(state.likedReels?.[reelId]);
-    const baseItem = mockTrendingReels.find((r) => r.id === reelId) ?? mockTrendingReels[0];
-
-    const fallbackResponse: ReelEngageResponseDto = {
-      reelId,
-      action,
-      updatedLikesCount: baseItem.metrics.likesCount + (isLiked ? 1 : 0),
-      updatedSharesCount: baseItem.metrics.sharesCount + (action === 'share' ? 1 : 0),
-      trendingScore: baseItem.metrics.trendingScore,
-    };
-
     if (isMockMode()) {
+      const state = useAppStore.getState();
+      const isLiked = Boolean(state.likedReels?.[reelId]);
+      const baseItem = mockTrendingReels.find((r) => r.id === reelId) ?? mockTrendingReels[0];
       await sleep(80);
-      return fallbackResponse;
-    }
-
-    try {
-      return await apiPost<ReelEngageResponseDto>(`/v1/feed/reels/${reelId}/engage`, {
+      return {
         reelId,
         action,
-      });
-    } catch {
-      return fallbackResponse;
+        updatedLikesCount: baseItem.metrics.likesCount + (isLiked ? 1 : 0),
+        updatedSharesCount: baseItem.metrics.sharesCount + (action === 'share' ? 1 : 0),
+        trendingScore: baseItem.metrics.trendingScore,
+      };
     }
+
+    // Live: only real counts from the backend; no invented numbers on failure.
+    return apiPost<ReelEngageResponseDto>(`/v1/feed/reels/${reelId}/engage`, {
+      reelId,
+      action,
+    });
   },
 
   async getProgress(): Promise<TopicProgressDto[]> {
@@ -1091,12 +1004,8 @@ export const educationApi = {
       return list;
     }
 
-    try {
-      const res = await apiGet<TopicProgressDto[]>('/v1/progress');
-      if (res && res.length > 0) return res;
-    } catch {}
-    const userProgress = useAppStore.getState().userProgress;
-    return userProgress && userProgress.length > 0 ? userProgress : mockProgress;
+    // Live: only server-side progress (the local store is seeded with bundled mock data).
+    return apiGet<TopicProgressDto[]>('/v1/progress');
   },
 
   async updateProgress(topicId: string, completionPercent: number): Promise<TopicProgressDto> {
@@ -1146,12 +1055,8 @@ export const educationApi = {
       return list;
     }
 
-    try {
-      const res = await apiGet<BookmarkDto[]>('/v1/bookmarks');
-      if (res && res.length > 0) return res;
-    } catch {}
-    const userBookmarks = useAppStore.getState().userBookmarks;
-    return userBookmarks && userBookmarks.length > 0 ? userBookmarks : mockBookmarks;
+    // Live: only server-side bookmarks (the local store is seeded with bundled mock data).
+    return apiGet<BookmarkDto[]>('/v1/bookmarks');
   },
 
   async createBookmark(topicId: string, reelId?: string): Promise<BookmarkDto> {
