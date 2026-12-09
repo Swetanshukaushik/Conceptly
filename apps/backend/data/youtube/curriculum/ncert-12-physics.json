@@ -1,0 +1,2718 @@
+{
+  "id": "ncert-12-physics",
+  "board": "NCERT",
+  "classLevel": 12,
+  "subject": "Physics",
+  "examTypes": [
+    "SCHOOL",
+    "IIT_JEE",
+    "NEET"
+  ],
+  "syllabusEdition": "NCERT rationalised textbook (Part I and Part II), 2023-24 onwards",
+  "chapters": [
+    {
+      "id": "ch01-electric-charges-fields",
+      "number": 1,
+      "title": "Electric Charges and Fields",
+      "indexLevel": "absolute",
+      "topics": [
+        {
+          "id": "1-1-introduction",
+          "ncertRef": "1.1",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Introduction",
+          "scope": {
+            "summary": "This section introduces electrostatics as the study of forces, fields, and potentials created by stationary electric charges. It connects abstract physics concepts to everyday experiences like sparks from synthetic clothes and mild shocks from car handles.",
+            "mustCover": [
+              "Everyday examples of static electricity like sweater sparks and lightning",
+              "How friction between insulating surfaces causes charge accumulation",
+              "The meaning of static as non-moving or unchanging over time",
+              "Definition of electrostatics as the study of forces, fields, and potentials from charges at rest"
+            ],
+            "keyTerms": [
+              "Electrostatics",
+              "Static electricity",
+              "Electric discharge",
+              "Insulating surfaces"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Confusing static electricity with current electricity, assuming static charges can never flow during a discharge",
+              "Believing static shock requires complex electrical sources rather than simple friction between insulators"
+            ],
+            "searchQueries": [
+              "what is static electricity explained",
+              "why do sweaters spark in dry weather physics",
+              "electrostatics introduction everyday examples"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-2-electric-charge",
+          "ncertRef": "1.2",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Electric Charge",
+          "scope": {
+            "summary": "This section introduces the fundamental concept of electric charge, describing how objects acquire positive or negative charge through the transfer of electrons during friction and how to detect charge using an electroscope.",
+            "mustCover": [
+              "Two types of electric charges exist (positive and negative), where like charges repel and unlike charges attract.",
+              "Polarity is the characteristic that distinguishes the two types of charges, and combining opposite charges neutralizes their effects.",
+              "The gold-leaf electroscope is used to detect the presence and relative magnitude of electric charge based on leaf divergence.",
+              "Electrification in solids occurs solely due to the gain or loss of loosely bound electrons, not the creation of new charges."
+            ],
+            "keyTerms": [
+              "Electric charge",
+              "Polarity of charge",
+              "Electrification",
+              "Electrically neutral",
+              "Gold-leaf electroscope"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking that friction creates new electric charges rather than simply transferring existing electrons from one object to another.",
+              "Assuming positive charges (protons) move when a solid object becomes positively charged."
+            ],
+            "searchQueries": [
+              "how electric charge works animation",
+              "gold leaf electroscope working principle",
+              "electron transfer friction charging explained"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-3-conductors-and-insulators",
+          "ncertRef": "1.3",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Conductors and Insulators",
+          "scope": {
+            "summary": "This section distinguishes between conductors and insulators based on charge mobility and surface distribution. It also explains why metal objects leak static charge to the ground through the human body unless held using an insulating handle.",
+            "mustCover": [
+              "Conductors allow easy charge movement due to free electrons, whereas insulators offer high resistance and keep charges localized.",
+              "Added charge distributes across the surface of a conductor, while it stays at the point of application on an insulator.",
+              "Metals can accumulate static charge only if isolated with an insulating handle; otherwise, charge leaks through the human body to the ground.",
+              "Semiconductors exhibit electrical resistance intermediate between conductors and insulators."
+            ],
+            "keyTerms": [
+              "Conductors",
+              "Insulators",
+              "Free electrons",
+              "Semiconductors",
+              "Charge leakage"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking metal objects cannot be charged by friction at all, when in reality they just lose their charge rapidly through contact with conductors like the human body.",
+              "Assuming added charge remains fixed at the point of rubbing on a conductor, just as it does on an insulator."
+            ],
+            "searchQueries": [
+              "difference between conductors and insulators static electricity",
+              "why charge spreads on conductors but stays on insulators",
+              "how to charge a metal rod using an insulating handle"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-4-basic-properties-of-electric-charge",
+          "ncertRef": "1.4",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Basic Properties of Electric Charge",
+          "scope": {
+            "summary": "This section introduces the foundational properties of electric charge and establishes the concept of a point charge. It explains how charged bodies can be mathematically simplified when their physical sizes are negligible compared to the separation distance.",
+            "mustCover": [
+              "Definition of a point charge based on object size relative to distance",
+              "Idealizing a charged body by assuming all its charge is concentrated at a single spatial point",
+              "Role of point charge approximation as a setup for analyzing charge properties"
+            ],
+            "keyTerms": [
+              "Point charge"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Assuming a point charge must literally be an infinitely small particle, rather than an approximation relative to separation distance."
+            ],
+            "searchQueries": [
+              "what is a point charge in physics",
+              "point charge concept electrostatics",
+              "point charge definition physics"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-4-1-additivity-of-charges",
+          "ncertRef": "1.4.1",
+          "kind": "subsection",
+          "parentRef": "1.4",
+          "title": "Additivity of Charges",
+          "scope": {
+            "summary": "This section explains that electric charge is a scalar quantity, meaning the total charge of a system is found by taking the simple algebraic sum of all individual charges while taking their positive or negative signs into account.",
+            "mustCover": [
+              "The total charge of a system containing multiple point charges is the simple algebraic sum of each individual charge.",
+              "Electric charge behaves like a scalar quantity, possessing magnitude but no direction.",
+              "Unlike mass, which is strictly positive, electric charge can be either positive or negative.",
+              "Proper positive and negative signs must be included when summing the total charge of a system."
+            ],
+            "keyTerms": [
+              "Additivity of charge",
+              "Algebraic sum",
+              "Scalar quantity",
+              "Point charge"
+            ],
+            "formulas": [
+              "Q = q1 + q2 + q3 + ... + qn"
+            ],
+            "misconceptions": [
+              "Mistakenly applying vector addition to charges based on their relative positions in space instead of performing simple algebraic addition.",
+              "Ignoring the negative signs of charges during summation and treating them all as positive values like mass."
+            ],
+            "searchQueries": [
+              "additivity of electric charge scalar addition",
+              "how to find total charge of a system",
+              "difference between charge and mass additivity"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-4-2-charge-is-conserved",
+          "ncertRef": "1.4.2",
+          "kind": "subsection",
+          "parentRef": "1.4",
+          "title": "Charge is Conserved",
+          "scope": {
+            "summary": "This section explains that the total electric charge of an isolated system remains constant because charging involves the transfer of existing charges rather than creating new ones. It highlights that while individual charged particles can be created or destroyed, net charge cannot be created or destroyed.",
+            "mustCover": [
+              "Charging by friction occurs through electron transfer between bodies rather than creation of new charge.",
+              "The total electric charge in an isolated system is always conserved despite internal interactions or redistribution.",
+              "Net charge cannot be created or destroyed, though individual charged particles can be created or destroyed if opposite charges balance out (e.g., neutron decaying into a proton and an electron)."
+            ],
+            "keyTerms": [
+              "Conservation of charge",
+              "Isolated system",
+              "Net charge",
+              "Charge redistribution"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking that friction actually generates new charge out of nothing rather than merely transferring electrons.",
+              "Confusing the conservation of net charge with the idea that individual charged particles can never be created or destroyed."
+            ],
+            "searchQueries": [
+              "conservation of charge explained simple",
+              "can charged particles be created charge conservation",
+              "isolated system electric charge conservation"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-4-3-quantisation-of-charge",
+          "ncertRef": "1.4.3",
+          "kind": "subsection",
+          "parentRef": "1.4",
+          "title": "Quantisation of Charge",
+          "scope": {
+            "summary": "This section explains that electric charge is quantized, meaning any free charge exists as an integral multiple of a basic elementary charge e. It also details why quantization is significant at microscopic levels but practically ignorable at macroscopic scales.",
+            "mustCover": [
+              "Every free charge is an integer multiple of the basic elementary charge unit e (q = ne).",
+              "The fundamental unit of charge e is approximately equal to 1.602 x 10^-19 Coulombs.",
+              "Faraday first suggested quantization through electrolysis, and Millikan experimentally proved it in 1912.",
+              "At macroscopic scales, charge appears continuous like a dotted line viewed from a distance, rendering quantization practically negligible.",
+              "At microscopic scales involving small countable charges, the discrete nature of charge cannot be ignored."
+            ],
+            "keyTerms": [
+              "Quantisation of charge",
+              "Basic unit of charge",
+              "Coulomb",
+              "Macroscopic scale",
+              "Microscopic scale"
+            ],
+            "formulas": [
+              "q = ne",
+              "e = 1.602192 x 10^-19 C"
+            ],
+            "misconceptions": [
+              "Believing that free electric charge can exist in continuous or fractional values of e.",
+              "Assuming that quantization of charge is easily noticeable and relevant when dealing with large everyday macroscopic static charges."
+            ],
+            "searchQueries": [
+              "quantisation of charge physics",
+              "why electric charge is quantized",
+              "macroscopic vs microscopic charge quantization"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-5-coulombs-law",
+          "ncertRef": "1.5",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Coulomb's Law",
+          "scope": {
+            "summary": "Coulomb's law provides a mathematical description of the electrostatic force between two stationary point charges, showing that force depends on charge magnitudes and inverse-square distance. It establishes the SI unit of charge and formulates electrostatic force as a vector quantity to account for attraction and repulsion.",
+            "mustCover": [
+              "Definition of point charges as charged bodies whose physical size is negligible compared to their separation distance",
+              "Scalar statement of Coulomb's law showing direct proportionality to product of charges and inverse proportionality to square of distance",
+              "Electrostatic constant k and permittivity of free space epsilon_0",
+              "Formal definition of 1 Coulomb based on a force of 9 x 10^9 N at 1 meter separation in vacuum",
+              "Vector notation of Coulomb's law and how algebraic signs of charges automatically indicate attraction or repulsion"
+            ],
+            "keyTerms": [
+              "Coulomb's law",
+              "point charges",
+              "torsion balance",
+              "permittivity of free space",
+              "coulomb",
+              "vector notation"
+            ],
+            "formulas": [
+              "F = k * (q1 * q2) / r^2",
+              "k = 1 / (4 * pi * epsilon_0)",
+              "F_21 = (1 / (4 * pi * epsilon_0)) * (q1 * q2 / r_21^2) * r_hat_21"
+            ],
+            "misconceptions": [
+              "Applying Coulomb's law directly to large or complex-shaped charged bodies where the distance between charges is not uniquely defined",
+              "Manually changing vector direction signs instead of letting the positive or negative signs of charges q1 and q2 define attraction or repulsion naturally in the vector equation",
+              "Believing 1 Coulomb is a small, everyday amount of static charge"
+            ],
+            "searchQueries": [
+              "coulombs law explained",
+              "coulomb law vector form animation",
+              "permittivity of free space coulombs law"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-6-forces-between-multiple-charges",
+          "ncertRef": "1.6",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Forces between Multiple Charges",
+          "scope": {
+            "summary": "This section explains how to calculate the net electrostatic force on a given charge surrounded by multiple point charges using the principle of superposition. It establishes that the total force is the vector sum of individual pairwise Coulomb forces, which act independently of one another.",
+            "mustCover": [
+              "Principle of superposition: the total electrostatic force on a charge is the vector sum of forces exerted by all other charges taken one at a time.",
+              "Independence of pairwise forces: the interaction between any two charges remains completely unaffected by the presence of additional charges.",
+              "Mathematical formulation of the net vector force on a charge from a system of n discrete charges.",
+              "Application of spatial symmetry and vector addition (parallelogram law) to solve multi-charge geometry problems."
+            ],
+            "keyTerms": [
+              "Principle of superposition",
+              "Vector sum",
+              "Resultant electrostatic force",
+              "Pairwise force"
+            ],
+            "formulas": [
+              "F1 = F12 + F13 + ... + F1n",
+              "F1 = (1 / (4 * pi * epsilon_0)) * q1 * sum(qi / r_1i^2 * r_1i_hat)"
+            ],
+            "misconceptions": [
+              "Assuming that introducing a third charge alters or shields the direct Coulomb force between two existing charges.",
+              "Adding force magnitudes algebraically rather than taking their vector sum using directional components."
+            ],
+            "searchQueries": [
+              "superposition principle electrostatics vector addition",
+              "principle of superposition electric force explained",
+              "net electric force multiple point charges"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-7-electric-field",
+          "ncertRef": "1.7",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Electric Field",
+          "scope": {
+            "summary": "This section introduces the concept of the electric field as a vector field created by a source charge that mediates force on surrounding test charges. It explains the field's mathematical formulation, SI units, operational definition using a vanishingly small test charge, directional characteristics, and spherical symmetry.",
+            "mustCover": [
+              "Definition of electric field as force per unit charge and its SI unit (N/C)",
+              "Mathematical formula for the electric field produced by a point charge",
+              "Distinction between source charge and test charge",
+              "Requirement of taking the limit as the test charge approaches zero to avoid altering the source charge position",
+              "Independence of the electric field from the test charge magnitude",
+              "Radial direction (outward for positive, inward for negative) and spherical symmetry of a point charge field"
+            ],
+            "keyTerms": [
+              "Electric field",
+              "Source charge",
+              "Test charge",
+              "Radial direction",
+              "Spherical symmetry"
+            ],
+            "formulas": [
+              "E(r) = (1 / (4 * pi * epsilon_0)) * (Q / r^2) * r_hat",
+              "F(r) = q * E(r)",
+              "E = lim_{q -> 0} (F / q)"
+            ],
+            "misconceptions": [
+              "Believing that the electric field created by a source charge depends on the magnitude of the test charge.",
+              "Assuming an electric field only exists when a second charge is present to experience a force.",
+              "Thinking the test charge can be of any size without perturbing the system."
+            ],
+            "searchQueries": [
+              "electric field concept physics",
+              "source charge vs test charge limit",
+              "electric field of a point charge explained"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-7-1-electric-field-due-to-a-system-of-charges",
+          "ncertRef": "1.7.1",
+          "kind": "subsection",
+          "parentRef": "1.7",
+          "title": "Electric Field due to a System of Charges",
+          "scope": {
+            "summary": "This section demonstrates how to find the total electric field at a given point due to multiple point charges by applying the principle of superposition. It shows that individual electric fields add up geometrically as vectors, independent of each other.",
+            "mustCover": [
+              "Definition of total electric field as the vector sum of fields produced by individual source charges",
+              "Application of the superposition principle in conjunction with Coulomb's law for multiple charges",
+              "Mathematical representation of net electric field using vector summation and unit direction vectors",
+              "Spatial variation of the electric field vector depending on the arrangement of source charges"
+            ],
+            "keyTerms": [
+              "Superposition principle",
+              "System of charges",
+              "Net electric field",
+              "Vector sum",
+              "Unit vector"
+            ],
+            "formulas": [
+              "E(r) = E1(r) + E2(r) + ... + En(r)",
+              "E(r) = (1 / (4 * pi * epsilon_0)) * sum(q_i / (r_iP)^2 * r_iP_hat)"
+            ],
+            "misconceptions": [
+              "Adding electric field strengths as plain numbers (scalars) instead of taking their vector sum based on directions",
+              "Believing that nearby charges physically alter or shield the individual electric field produced by a given source charge"
+            ],
+            "searchQueries": [
+              "electric field due to system of charges",
+              "superposition principle electric field vector sum",
+              "net electric field multiple point charges formula"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-7-2-physical-significance-of-electric-field",
+          "ncertRef": "1.7.2",
+          "kind": "subsection",
+          "parentRef": "1.7",
+          "title": "Physical Significance of Electric Field",
+          "scope": {
+            "summary": "Explains the motivation behind introducing the electric field concept, highlighting its role as an independent physical entity that accounts for time delay and energy transport in electromagnetic phenomena.",
+            "mustCover": [
+              "In electrostatics, the electric field characterizes the electrical environment of charges independently of the test charge.",
+              "The fundamental physical significance of fields emerges in time-dependent phenomena, where forces cannot act instantaneously due to the universal speed limit c.",
+              "Accelerated charges generate electromagnetic waves that propagate at the speed of light to exert forces on other charges, explaining interaction delays.",
+              "Fields are real physical entities with independent dynamics capable of carrying energy, introduced originally by Faraday."
+            ],
+            "keyTerms": [
+              "Vector field",
+              "Time delay",
+              "Electromagnetic waves",
+              "Physical entity",
+              "Faraday"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking the electric field is merely a mathematical fiction rather than a real physical entity carrying energy.",
+              "Believing electric forces act instantaneously over distance between moving charges.",
+              "Assuming the electric field generated by source charges depends on the test charge placed in it."
+            ],
+            "searchQueries": [
+              "physical significance of electric field explained",
+              "why electric field is a real physical entity",
+              "time delay in electromagnetic force propagation"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-8-electric-field-lines",
+          "ncertRef": "1.8",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Electric Field Lines",
+          "scope": {
+            "summary": "This section introduces electric field lines as a visual representation of electric fields, where tangents show field direction and line density indicates field strength. It demonstrates geometrically using solid angles why line density naturally follows the inverse-square law.",
+            "mustCover": [
+              "Definition of electric field lines as 3D space curves whose tangent indicates the net electric field direction",
+              "Representation of field magnitude via relative line density per unit perpendicular cross-sectional area",
+              "Geometric derivation of the inverse-square law of field strength using solid angles",
+              "Field line configurations for positive charges, negative charges, like-charge repulsion, and electric dipoles",
+              "Historical context of Michael Faraday introducing field lines (originally termed lines of force)"
+            ],
+            "keyTerms": [
+              "Electric field lines",
+              "Field line density",
+              "Solid angle",
+              "Lines of force",
+              "Space curve"
+            ],
+            "formulas": [
+              "DW = DS / r^2"
+            ],
+            "misconceptions": [
+              "Believing the absolute number of drawn field lines is a fixed physical property, rather than their relative density.",
+              "Assuming electric field lines are actual physical threads in space rather than a geometric visualization tool."
+            ],
+            "searchQueries": [
+              "electric field lines visual explanation",
+              "how to draw electric field lines positive negative dipole",
+              "electric field lines density solid angle inverse square law"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-9-electric-flux",
+          "ncertRef": "1.9",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Electric Flux",
+          "scope": {
+            "summary": "This section introduces electric flux as a measure of electric field lines passing through a given surface, drawing an analogy to fluid flow. It establishes area as a vector directed along the surface normal and presents the formula for calculating total flux through both flat and curved surfaces.",
+            "mustCover": [
+              "Conceptual definition of electric flux as proportional to the net field lines crossing a surface element",
+              "Representation of surface area as a vector pointing along its normal (outward normal for closed surfaces)",
+              "Mathematical definition of flux through an area element as Delta Phi = E . Delta S = E Delta S cos(theta)",
+              "Calculation of total flux over a surface using summation and integration of area elements",
+              "SI unit of electric flux as N m^2 C^-1"
+            ],
+            "keyTerms": [
+              "Electric flux",
+              "Area vector",
+              "Outward normal",
+              "Area element"
+            ],
+            "formulas": [
+              "Delta Phi = E . Delta S = E * Delta S * cos(theta)",
+              "Phi = sum(E . Delta S) = integral(E . dS)"
+            ],
+            "misconceptions": [
+              "Treating surface area as a scalar quantity rather than a vector with a directional normal",
+              "Assuming electric flux involves the physical flow of matter or particles through a surface",
+              "Taking theta as the angle between the electric field and the surface plane instead of the angle with the surface normal"
+            ],
+            "searchQueries": [
+              "electric flux visual explanation",
+              "area vector and outward normal direction",
+              "calculating electric flux through surface"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-10-electric-dipole",
+          "ncertRef": "1.10",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Electric Dipole",
+          "scope": {
+            "summary": "An electric dipole consists of two equal and opposite charges separated by a small distance. Although its total charge is zero, the spatial separation of the charges creates a net electric field that decays faster than that of a single point charge.",
+            "mustCover": [
+              "Definition of an electric dipole as a pair of equal and opposite charges separated by distance 2a",
+              "Convention defining dipole direction from the negative charge to the positive charge",
+              "Why total charge being zero does not mean the net electric field is zero",
+              "Decay of a dipole electric field faster than 1/r^2 at large distances"
+            ],
+            "keyTerms": [
+              "electric dipole",
+              "dipole direction",
+              "centre of dipole"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Assuming the electric field of a dipole is zero because its net charge is zero",
+              "Thinking the dipole direction points from positive to negative charge",
+              "Expecting a dipole electric field to decrease at the same 1/r^2 rate as a single point charge"
+            ],
+            "searchQueries": [
+              "electric dipole basic concept physics",
+              "why electric dipole field is not zero",
+              "direction of electric dipole convention"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-10-1-the-field-of-an-electric-dipole",
+          "ncertRef": "1.10.1",
+          "kind": "subsection",
+          "parentRef": "1.10",
+          "title": "The Field of an Electric Dipole",
+          "scope": {
+            "summary": "This section derives the electric field generated by a dipole at axial and equatorial positions using vector superposition, introducing the electric dipole moment and demonstrating that dipole fields decrease with distance as 1/r^3.",
+            "mustCover": [
+              "Calculation of axial field where charge fields add along the dipole axis",
+              "Calculation of equatorial field where normal components cancel and axial components sum opposite to the dipole vector",
+              "Definition and direction of electric dipole moment vector (from negative to positive charge)",
+              "Inverse-cube distance dependence (1/r^3) of dipole fields at large distances",
+              "Definition of a point dipole limit where distance shrinks to zero while dipole moment remains finite"
+            ],
+            "keyTerms": [
+              "Axial point",
+              "Equatorial plane",
+              "Electric dipole moment",
+              "Point dipole"
+            ],
+            "formulas": [
+              "p = q * 2a * p_hat",
+              "E_axial = (2 * p) / (4 * pi * epsilon_0 * r^3)",
+              "E_equatorial = -p / (4 * pi * epsilon_0 * r^3)"
+            ],
+            "misconceptions": [
+              "Assuming the dipole field falls off with distance as 1/r^2 like a single point charge instead of 1/r^3",
+              "Thinking the dipole moment vector points from positive to negative charge rather than negative to positive",
+              "Assuming axial and equatorial field strengths are equal at the same distance"
+            ],
+            "searchQueries": [
+              "electric field of dipole axial equatorial derivation",
+              "dipole moment vector direction negative to positive",
+              "why dipole field is 1 over r cubed"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-10-2-physical-significance-of-dipoles",
+          "ncertRef": "1.10.2",
+          "kind": "subsection",
+          "parentRef": "1.10",
+          "title": "Physical Significance of Dipoles",
+          "scope": {
+            "summary": "This section explains the real-world occurrence of electric dipoles in chemistry and materials, distinguishing between non-polar molecules (which develop a dipole moment under an external field) and polar molecules (which possess a permanent dipole moment).",
+            "mustCover": [
+              "Non-polar molecules have coinciding centers of positive and negative charges, resulting in zero permanent dipole moment (e.g., CO2, CH4).",
+              "Non-polar molecules can develop an induced dipole moment when an external electric field is applied.",
+              "Polar molecules have separated charge centers and possess a permanent electric dipole moment even without an external field (e.g., H2O)."
+            ],
+            "keyTerms": [
+              "Polar molecules",
+              "Non-polar molecules",
+              "Permanent electric dipole moment",
+              "Center of charge"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking non-polar molecules can never experience or display dipole behavior even when placed in an electric field.",
+              "Assuming polar molecules only gain a dipole moment when an external electric field is turned on."
+            ],
+            "searchQueries": [
+              "physical significance of electric dipole",
+              "polar vs non polar molecules electric dipole",
+              "permanent dipole moment vs induced dipole moment physics"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-11-dipole-in-a-uniform-external-field",
+          "ncertRef": "1.11",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Dipole in a Uniform External Field",
+          "scope": {
+            "summary": "This section explains how an electric dipole behaves in uniform and non-uniform electric fields, introducing the torque that tends to align the dipole with the field and describing net forces in non-uniform fields.",
+            "mustCover": [
+              "In a uniform electric field, the net translational force on an electric dipole is zero, but it experiences a torque.",
+              "The vector torque on a dipole is given by tau = p x E, which acts to align the dipole moment with the field.",
+              "In a non-uniform field, a dipole experiences both a net force and a torque.",
+              "A dipole aligned parallel to a non-uniform field moves toward the region of stronger field, while an antiparallel dipole moves toward weaker field.",
+              "A charged comb attracts uncharged paper by inducing a dipole moment in the paper within a non-uniform electric field."
+            ],
+            "keyTerms": [
+              "electric dipole",
+              "uniform electric field",
+              "non-uniform field",
+              "torque",
+              "polarisation",
+              "couple arm"
+            ],
+            "formulas": [
+              "tau = p x E",
+              "tau = p * E * sin(theta)"
+            ],
+            "misconceptions": [
+              "Believing a dipole experiences a net translational force in a uniform electric field.",
+              "Assuming torque is maximum when the dipole is fully aligned with the electric field line.",
+              "Thinking that paper pieces must carry a net electric charge to be attracted by a charged comb."
+            ],
+            "searchQueries": [
+              "torque on dipole in uniform electric field",
+              "dipole in non uniform electric field",
+              "why charged comb attracts paper physics"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-12-continuous-charge-distribution",
+          "ncertRef": "1.12",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Continuous Charge Distribution",
+          "scope": {
+            "summary": "This section explains how to handle macroscopic charge distributions by treating discrete microscopic charges as continuous densities across lines, surfaces, or volumes. It shows how to calculate the resulting electric field using Coulomb's law and the superposition principle.",
+            "mustCover": [
+              "Macroscopic approximation smoothing out microscopic charge quantization",
+              "Definitions and SI units for linear (lambda), surface (sigma), and volume (rho) charge densities",
+              "Calculating the net electric field by summing fields from small charge elements"
+            ],
+            "keyTerms": [
+              "continuous charge distribution",
+              "linear charge density",
+              "surface charge density",
+              "volume charge density",
+              "macroscopic scale"
+            ],
+            "formulas": [
+              "sigma = Delta Q / Delta S",
+              "lambda = Delta Q / Delta l",
+              "rho = Delta Q / Delta V",
+              "E = (1 / (4 * pi * epsilon_0)) * sum((rho * Delta V / r'^2) * r'_hat)"
+            ],
+            "misconceptions": [
+              "Thinking continuous charge distribution means charge quantization is no longer valid at the fundamental level",
+              "Confusing the physical dimensions and units of linear (C/m), surface (C/m^2), and volume (C/m^3) charge densities"
+            ],
+            "searchQueries": [
+              "continuous charge distribution electric field",
+              "linear surface volume charge density explained",
+              "calculate electric field continuous charge"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-13-gausss-law",
+          "ncertRef": "1.13",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Gauss's Law",
+          "scope": {
+            "summary": "Gauss's law states that the total electric flux passing through any closed surface is equal to the net charge enclosed inside it divided by permittivity. It provides a simple way to relate enclosed charges to electric fields regardless of the surface's shape or size.",
+            "mustCover": [
+              "Gauss's law formulation: total electric flux through a closed surface equals net enclosed charge divided by epsilon_0",
+              "Independence of the closed surface's size or shape",
+              "Distinction between charges creating the E-field (all inside and outside charges) and charges included in the net sum q (inside charges only)",
+              "Definition and rules of a Gaussian surface, including why it must not pass through discrete point charges",
+              "Direct connection between Gauss's law and the inverse square nature of Coulomb's law"
+            ],
+            "keyTerms": [
+              "Gauss's law",
+              "Gaussian surface",
+              "Electric flux",
+              "Enclosed charge",
+              "Inverse square law"
+            ],
+            "formulas": [
+              "phi = q / epsilon_0"
+            ],
+            "misconceptions": [
+              "Believing that the electric field on the left side of Gauss's law is produced only by the charges inside the surface.",
+              "Thinking that Gauss's law applies only to symmetric spherical or cylindrical surfaces.",
+              "Assuming a Gaussian surface can be placed directly over a discrete point charge."
+            ],
+            "searchQueries": [
+              "Gauss law electric flux concept explained",
+              "What is a Gaussian surface physics",
+              "Electric flux through closed surface Gauss law"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-14-applications-of-gausss-law",
+          "ncertRef": "1.14",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Applications of Gauss's Law",
+          "scope": {
+            "summary": "This introductory section explains how Gauss's law simplifies the calculation of electric fields for symmetric charge distributions, where direct Coulomb's law integration is mathematically difficult.",
+            "mustCover": [
+              "Limitations of direct integration using Coulomb's law for general charge distributions",
+              "Role of symmetry in simplifying electric field calculations via Gauss's law"
+            ],
+            "keyTerms": [
+              "Symmetric charge configurations",
+              "Charge distribution"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking Gauss's law only holds true for symmetric distributions, rather than being universally true but most useful in symmetric cases."
+            ],
+            "searchQueries": [
+              "why use Gauss law for symmetric charges",
+              "applications of Gauss law electric field",
+              "how symmetry simplifies Gauss law"
+            ],
+            "containerOnly": true
+          }
+        },
+        {
+          "id": "1-14-1-field-due-to-an-infinitely-long-straight-uniformly-charged",
+          "ncertRef": "1.14.1",
+          "kind": "subsection",
+          "parentRef": "1.14",
+          "title": "Field due to an Infinitely Long Straight Uniformly Charged Wire",
+          "scope": {
+            "summary": "This section derives the electric field generated by an infinitely long straight wire with uniform linear charge density using Gauss's law and cylindrical symmetry. It demonstrates that the resulting field is purely radial and its magnitude decreases inversely with distance from the wire.",
+            "mustCover": [
+              "Using symmetry to prove that the electric field must be purely radial and independent of position along the wire length.",
+              "Selecting a co-axial cylindrical Gaussian surface with radius r and length l.",
+              "Showing that flux through the flat circular ends of the cylinder is zero, leaving flux only through the curved surface area.",
+              "Applying Gauss's Law to derive the electric field magnitude equation E = lambda / (2 * pi * epsilon_0 * r).",
+              "Understanding that while only enclosed charge is used in Gauss's law, the calculated field arises from the entire infinite wire."
+            ],
+            "keyTerms": [
+              "Linear charge density",
+              "Cylindrical Gaussian surface",
+              "Radial symmetry",
+              "End effects"
+            ],
+            "formulas": [
+              "E = lambda / (2 * pi * epsilon_0 * r)",
+              "E_vec = (lambda / (2 * pi * epsilon_0 * r)) * n_hat"
+            ],
+            "misconceptions": [
+              "Believing the electric field at a point is caused only by the portion of charge enclosed inside the Gaussian surface, rather than the entire infinite wire.",
+              "Assuming flux passes through the flat end caps of the coaxial cylindrical Gaussian surface.",
+              "Applying this exact formula to the very ends of a short, finite wire where end effects distort radial symmetry."
+            ],
+            "searchQueries": [
+              "electric field infinite wire gauss law",
+              "electric field due to long charged wire derivation",
+              "cylindrical gaussian surface charged wire"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-14-2-field-due-to-a-uniformly-charged-infinite-plane-sheet",
+          "ncertRef": "1.14.2",
+          "kind": "subsection",
+          "parentRef": "1.14",
+          "title": "Field due to a Uniformly Charged Infinite Plane Sheet",
+          "scope": {
+            "summary": "This section derives the electric field produced by an infinite uniformly charged plane sheet using Gauss's Law. It demonstrates that the resulting electric field is uniform and surprisingly independent of the distance from the sheet.",
+            "mustCover": [
+              "Using a cylinder or rectangular parallelepiped as a Gaussian surface with end cap area A",
+              "Calculating total electric flux (2EA) through both end caps while side faces contribute zero flux",
+              "Applying Gauss's Law to derive E = sigma / (2 * epsilon_0)",
+              "Understanding that the electric field magnitude is independent of the distance from the infinite sheet",
+              "Validity of the formula in the central region of large finite planar sheets"
+            ],
+            "keyTerms": [
+              "surface charge density",
+              "infinite plane sheet",
+              "Gaussian surface",
+              "electric flux",
+              "normal unit vector"
+            ],
+            "formulas": [
+              "E = sigma / (2 * epsilon_0)",
+              "E_vec = (sigma / (2 * epsilon_0)) * n_hat"
+            ],
+            "misconceptions": [
+              "Assuming the electric field decreases as you move further away from an infinite plane sheet",
+              "Forgetting to double the end-cap flux (writing EA instead of 2EA) when setting up Gauss's Law",
+              "Applying the exact formula to the very edges of a real, finite sheet where field line bending occurs"
+            ],
+            "searchQueries": [
+              "electric field infinite plane sheet derivation",
+              "gauss law charged sheet electric field",
+              "electric field uniform sheet of charge"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "1-14-3-field-due-to-a-uniformly-charged-thin-spherical-shell",
+          "ncertRef": "1.14.3",
+          "kind": "subsection",
+          "parentRef": "1.14",
+          "title": "Field due to a Uniformly Charged Thin Spherical Shell",
+          "scope": {
+            "summary": "This section uses Gauss's law to derive the electric field produced by a uniformly charged thin spherical shell at points outside and inside the shell. It proves that the field inside is zero everywhere, while the field outside acts as if the total charge is concentrated at the center.",
+            "mustCover": [
+              "Spherical symmetry ensures the electric field is purely radial and depends only on radial distance r.",
+              "Outside the shell (r > R), the electric field is identical to that of a point charge located at the center.",
+              "Inside the shell (r < R), the Gaussian surface encloses zero net charge, making the electric field zero at all interior points."
+            ],
+            "keyTerms": [
+              "thin spherical shell",
+              "spherical symmetry",
+              "Gaussian surface",
+              "surface charge density",
+              "enclosed charge"
+            ],
+            "formulas": [
+              "E = q / (4 * pi * eps_0 * r^2) (for r > R)",
+              "E = 0 (for r < R)"
+            ],
+            "misconceptions": [
+              "Believing that points inside the shell experience a non-zero field from the closest side of the shell.",
+              "Assuming the strength of the external electric field depends directly on the physical radius R of the shell rather than just distance r and total charge q."
+            ],
+            "searchQueries": [
+              "electric field inside charged spherical shell",
+              "electric field outside spherical shell gauss law",
+              "gauss law spherical shell proof"
+            ],
+            "containerOnly": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch02-electrostatic-potential-capacitance",
+      "number": 2,
+      "title": "Electrostatic Potential and Capacitance",
+      "indexLevel": "absolute",
+      "topics": [
+        {
+          "id": "2-1-introduction",
+          "ncertRef": "2.1",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Introduction",
+          "scope": {
+            "summary": "This section introduces electrostatic potential energy by establishing that Coulomb forces are conservative, just like gravitational forces. It defines potential energy difference and absolute potential energy based on the work done by an external force in moving a test charge without acceleration.",
+            "mustCover": [
+              "Electrostatic force is conservative, meaning work done is path-independent.",
+              "Work done by external force (F_ext = -F_E) moves charge slowly without acceleration.",
+              "Potential energy difference Delta U = U_P - U_R equals work done W_RP.",
+              "Absolute potential energy at a point is defined relative to zero potential energy at infinity."
+            ],
+            "keyTerms": [
+              "Conservative force",
+              "Electrostatic potential energy",
+              "Potential energy difference",
+              "Test charge",
+              "Path independence"
+            ],
+            "formulas": [
+              "Delta U = U_P - U_R = W_RP",
+              "U_P = W_infinity_P"
+            ],
+            "misconceptions": [
+              "Assuming absolute potential energy has a fixed value without choosing a reference point like infinity.",
+              "Thinking work done in an electric field depends on the path taken between two points.",
+              "Forgetting that external work must be done without accelerating the test charge so kinetic energy remains unchanged."
+            ],
+            "searchQueries": [
+              "electrostatic potential energy concept",
+              "work done in electric field conservative force",
+              "potential energy difference electric charge"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-2-electrostatic-potential",
+          "ncertRef": "2.2",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Electrostatic Potential",
+          "scope": {
+            "summary": "This section introduces electrostatic potential as the work done per unit test charge to move a positive charge from infinity to a point without acceleration. It establishes that potential difference is the physically meaningful quantity and provides a scalar measure independent of the test charge.",
+            "mustCover": [
+              "Electrostatic potential is defined as work done per unit test charge, making it independent of the test charge magnitude",
+              "Potential difference between two points (VP - VR) equals potential energy change per unit charge ((UP - UR) / q)",
+              "Setting potential at infinity to zero establishes absolute potential at a point as work done bringing a unit positive charge from infinity",
+              "The test charge must be moved quasi-statically without acceleration, with external force equal and opposite to the electric force"
+            ],
+            "keyTerms": [
+              "Electrostatic potential",
+              "Potential difference",
+              "Reference potential at infinity",
+              "Unit positive charge",
+              "Quasi-static movement"
+            ],
+            "formulas": [
+              "V_P - V_R = (U_P - U_R) / q",
+              "V = W_ext / q"
+            ],
+            "misconceptions": [
+              "Thinking that absolute potential has a fixed physical value, whereas only potential difference is physically meaningful",
+              "Believing electric potential depends on the magnitude or sign of the test charge used to measure it",
+              "Assuming the test charge can be moved with any velocity or acceleration during the process"
+            ],
+            "searchQueries": [
+              "electrostatic potential concept physics",
+              "electric potential vs potential difference work done",
+              "why potential at infinity is zero electric field"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-3-potential-due-to-a-point-charge",
+          "ncertRef": "2.3",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Potential due to a Point Charge",
+          "scope": {
+            "summary": "This section derives the electrostatic potential at a distance r from a single point charge by calculating the work done to bring a unit positive test charge from infinity. It establishes that potential drops as 1/r, depends on the sign of the source charge, and is path-independent.",
+            "mustCover": [
+              "Derivation of potential by integrating work done against the electrostatic force from infinity to distance r",
+              "Formula for potential due to a point charge: V = Q / (4 * pi * epsilon_0 * r)",
+              "Sign of potential: positive for positive source charge and negative for negative source charge",
+              "Comparison of distance dependence: potential decreases as 1/r while electric field decreases as 1/r^2",
+              "Independence of work done on the specific path taken from infinity"
+            ],
+            "keyTerms": [
+              "Electric potential of a point charge",
+              "Radial displacement",
+              "Path independence",
+              "Potential at infinity"
+            ],
+            "formulas": [
+              "V(r) = Q / (4 * pi * epsilon_0 * r)",
+              "W = q * V"
+            ],
+            "misconceptions": [
+              "Confusing the distance dependence of electric potential (1/r) with that of the electric field (1/r^2).",
+              "Thinking that work done depends on the path taken to move the charge from infinity to point P.",
+              "Assuming electric potential is always positive regardless of whether the source charge is positive or negative."
+            ],
+            "searchQueries": [
+              "electric potential due to point charge derivation",
+              "potential vs electric field distance dependence graph",
+              "work done bringing charge from infinity potential formula"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-4-potential-due-to-an-electric-dipole",
+          "ncertRef": "2.4",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Potential due to an Electric Dipole",
+          "scope": {
+            "summary": "This section explains how to derive and calculate the electrostatic potential of an electric dipole using the superposition principle and binomial approximation. It also contrasts dipole potential properties with those of a single point charge.",
+            "mustCover": [
+              "Derivation of dipole potential at far distances (r >> a) using superposition of individual charge potentials.",
+              "General potential equation V = (1 / (4 * pi * epsilon_0)) * (p . r_hat / r^2).",
+              "Special cases: maximum magnitude potential on the axial line and zero potential anywhere on the equatorial plane.",
+              "Key differences from point charge potential: 1/r^2 distance decay (instead of 1/r) and angular dependence with axial symmetry."
+            ],
+            "keyTerms": [
+              "Electric Dipole Potential",
+              "Axial Line",
+              "Equatorial Plane",
+              "Axial Symmetry",
+              "Dipole Moment Vector"
+            ],
+            "formulas": [
+              "V = (1 / (4 * pi * epsilon_0)) * (p * cos(theta) / r^2)",
+              "V = (1 / (4 * pi * epsilon_0)) * (p . r_hat / r^2)",
+              "V_axial = +/- (1 / (4 * pi * epsilon_0)) * (p / r^2)",
+              "V_equatorial = 0"
+            ],
+            "misconceptions": [
+              "Believing dipole potential decreases proportionally to 1/r instead of 1/r^2.",
+              "Assuming the potential on the equatorial plane must be non-zero just because the electric field is non-zero there."
+            ],
+            "searchQueries": [
+              "electric potential due to dipole derivation",
+              "potential of electric dipole axial equatorial",
+              "dipole potential vs point charge potential"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-5-potential-due-to-a-system-of-charges",
+          "ncertRef": "2.5",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Potential due to a System of Charges",
+          "scope": {
+            "summary": "This section demonstrates how to calculate the total electric potential at a point due to multiple discrete charges or a continuous charge distribution by summing their scalar contributions. It also explains the uniform electric potential inside and outside a charged thin spherical shell.",
+            "mustCover": [
+              "Applying the principle of superposition by algebraically summing individual scalar potentials",
+              "Calculating potential for continuous charge distributions using integration over infinitesimal charge elements",
+              "Potential outside a spherical shell varies inversely with distance as if all charge were at the center",
+              "Potential inside a uniformly charged spherical shell is uniform and equal to its surface potential"
+            ],
+            "keyTerms": [
+              "Superposition principle",
+              "Continuous charge distribution",
+              "Spherical shell potential",
+              "Algebraic sum of potentials"
+            ],
+            "formulas": [
+              "V = (1 / (4 * pi * epsilon_0)) * sum(q_i / r_iP)",
+              "V = (1 / (4 * pi * epsilon_0)) * (q / r) [for r >= R outside a spherical shell]",
+              "V = (1 / (4 * pi * epsilon_0)) * (q / R) [for r < R inside a spherical shell]"
+            ],
+            "misconceptions": [
+              "Adding potentials using vector addition rather than simple algebraic scalar addition",
+              "Believing that potential inside a charged spherical shell is zero because the electric field inside is zero"
+            ],
+            "searchQueries": [
+              "potential due to system of charges explained",
+              "electric potential spherical shell inside outside",
+              "point of zero electric potential between two charges"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-6-equipotential-surfaces",
+          "ncertRef": "2.6",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Equipotential Surfaces",
+          "scope": {
+            "summary": "An equipotential surface is a locus of points that all share the same electric potential value, requiring zero work to move a charge along it. Because potential does not change across the surface, electric field vectors must always point strictly perpendicular to equipotential surfaces at every point.",
+            "mustCover": [
+              "Definition of an equipotential surface where potential is constant everywhere",
+              "Proof that zero work is done when moving a test charge between any two points on the surface",
+              "Perpendicular (normal) relationship between electric field lines and equipotential surfaces",
+              "Equipotential surface geometry for point charges (concentric spheres) and uniform fields (parallel planes)"
+            ],
+            "keyTerms": [
+              "Equipotential surface",
+              "Concentric spherical surfaces",
+              "Normal electric field",
+              "Uniform electric field"
+            ],
+            "formulas": [
+              "V = constant",
+              "W = 0"
+            ],
+            "misconceptions": [
+              "Thinking work is required to move a charge along an equipotential surface",
+              "Assuming electric field lines can be inclined at an arbitrary angle to an equipotential surface",
+              "Confusing equipotential surfaces of point charges with parallel planar surfaces"
+            ],
+            "searchQueries": [
+              "equipotential surfaces visual concept",
+              "why electric field is perpendicular to equipotential surface",
+              "equipotential surfaces point charge vs uniform field"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-6-1-relation-between-field-and-potential",
+          "ncertRef": "2.6.1",
+          "kind": "subsection",
+          "parentRef": "2.6",
+          "title": "Relation between Field and Potential",
+          "scope": {
+            "summary": "This section derives the mathematical and directional relationship between electric field and electrostatic potential using infinitesimal equipotential surfaces. It demonstrates that the electric field represents the negative space rate of change of potential along the normal distance.",
+            "mustCover": [
+              "Work done moving a unit charge against an electric field over distance dl equals the potential difference -dV.",
+              "The magnitude of the electric field is equal to the change in potential magnitude per unit normal displacement.",
+              "Electric field lines point in the direction of steepest potential decrease."
+            ],
+            "keyTerms": [
+              "potential gradient",
+              "equipotential surface",
+              "steepest decrease",
+              "normal displacement"
+            ],
+            "formulas": [
+              "|E| = -dV/dl",
+              "E = |dV|/dl"
+            ],
+            "misconceptions": [
+              "Assuming the electric field points towards regions of higher potential instead of lower potential.",
+              "Using distance measured along an arbitrary angle instead of the perpendicular distance between equipotential surfaces."
+            ],
+            "searchQueries": [
+              "relation between electric field and potential",
+              "electric field direction steepest potential decrease",
+              "potential gradient derivation"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-7-potential-energy-of-a-system-of-charges",
+          "ncertRef": "2.7",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Potential Energy of a System of Charges",
+          "scope": {
+            "summary": "This section explains how to calculate the total electrostatic potential energy of a system of point charges as the total work required to bring them from infinity to their locations. It shows that the total energy is the sum of interaction energies of all unique charge pairs and is independent of the assembly sequence.",
+            "mustCover": [
+              "Bringing the first charge from infinity requires zero work since no existing field is present.",
+              "Potential energy formula for two point charges: U = (1 / (4 * pi * epsilon_0)) * (q1 * q2 / r12).",
+              "Sign convention: U is positive for like charges (repulsive) and negative for unlike charges (attractive).",
+              "Total potential energy of a multi-charge system is obtained by summing the pairwise potential energies of all distinct charge pairs.",
+              "Work done and stored energy depend solely on the final spatial configuration, independent of the assembly path or sequence."
+            ],
+            "keyTerms": [
+              "Electrostatic potential energy",
+              "System of point charges",
+              "Pairwise interaction",
+              "Assembly work",
+              "Path independence"
+            ],
+            "formulas": [
+              "U = (1 / (4 * pi * epsilon_0)) * (q1 * q2 / r12)",
+              "U = (1 / (4 * pi * epsilon_0)) * (q1 * q2 / r12 + q1 * q3 / r13 + q2 * q3 / r23)"
+            ],
+            "misconceptions": [
+              "Thinking work is required to bring the very first charge into an empty space with no external field.",
+              "Double-counting charge pair interactions when calculating the total potential energy of three or more charges.",
+              "Believing that changing the sequence in which charges are brought from infinity alters the final potential energy."
+            ],
+            "searchQueries": [
+              "potential energy of system of charges",
+              "electrostatic potential energy of point charges derivation",
+              "how to calculate potential energy of multiple point charges"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-8-potential-energy-in-an-external-field",
+          "ncertRef": "2.8",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Potential Energy in an External Field",
+          "scope": {
+            "summary": "This section serves as an introduction to calculating the electrostatic potential energy of charge configurations placed within a pre-existing external electric field.",
+            "mustCover": [
+              "Concept of an external electric field generated by sources outside the given charge system",
+              "Distinction between internal interaction fields and external fields"
+            ],
+            "keyTerms": [
+              "External electric field",
+              "External potential"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Assuming the external field is modified by or generated by the test charges themselves"
+            ],
+            "searchQueries": [
+              "potential energy in external field physics",
+              "external electric field potential energy concept",
+              "electrostatic potential energy in external field"
+            ],
+            "containerOnly": true
+          }
+        },
+        {
+          "id": "2-8-1-potential-energy-of-a-single-charge",
+          "ncertRef": "2.8.1",
+          "kind": "subsection",
+          "parentRef": "2.8",
+          "title": "Potential Energy of a Single Charge",
+          "scope": {
+            "summary": "This section explains how to determine the potential energy of a single test charge placed within a pre-existing external electric potential field. It also introduces the electron volt as a practical unit of microscopic energy.",
+            "mustCover": [
+              "Difference between internal potential energy of a system of charges versus potential energy in an external field",
+              "Assumption that the single charge q does not distort the external field sources",
+              "Calculation of work done and potential energy stored: U = q * V(r)",
+              "Definition of an electron volt (1 eV = 1.6 x 10^-19 J) and its common multiples"
+            ],
+            "keyTerms": [
+              "External Electric Field",
+              "External Potential",
+              "Potential Energy in External Field",
+              "Electron Volt (eV)"
+            ],
+            "formulas": [
+              "U = q * V(r)",
+              "1 eV = 1.6 * 10^-19 J"
+            ],
+            "misconceptions": [
+              "Confusing electric potential V(r) with potential energy U = qV(r).",
+              "Assuming the external potential V is generated by the charge q itself rather than outside sources."
+            ],
+            "searchQueries": [
+              "potential energy of charge in external field",
+              "electrostatic potential energy qV derived",
+              "electron volt definition and conversion"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-8-2-potential-energy-of-a-system-of-two-charges-in-an-external",
+          "ncertRef": "2.8.2",
+          "kind": "subsection",
+          "parentRef": "2.8",
+          "title": "Potential Energy of a System of Two Charges in an External Field",
+          "scope": {
+            "summary": "This section teaches how to calculate the total potential energy of a system of two point charges placed in an external electric field by combining each charge's interaction with the external field and their mutual interaction with each other.",
+            "mustCover": [
+              "Work required to bring the first charge from infinity against only the external potential",
+              "Work required to bring the second charge against both the external potential and the field of the first charge",
+              "Application of the superposition principle to sum the work done against all present fields",
+              "Total potential energy formula consisting of individual external potential energies plus the mutual interaction energy"
+            ],
+            "keyTerms": [
+              "External potential",
+              "Mutual interaction energy",
+              "Superposition principle"
+            ],
+            "formulas": [
+              "U = q1 * V(r1) + q2 * V(r2) + (q1 * q2) / (4 * pi * epsilon_0 * r12)"
+            ],
+            "misconceptions": [
+              "Assuming the mutual potential energy between the two charges changes when an external field is applied.",
+              "Forgetting to account for the force exerted by the first charge when placing the second charge in the external field."
+            ],
+            "searchQueries": [
+              "potential energy of two charges in external electric field",
+              "electrostatic potential energy two charge system external field",
+              "work done placing two charges in external potential"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-8-3-potential-energy-of-a-dipole-in-an-external-field",
+          "ncertRef": "2.8.3",
+          "kind": "subsection",
+          "parentRef": "2.8",
+          "title": "Potential Energy of a Dipole in an External Field",
+          "scope": {
+            "summary": "This section explains how to calculate the potential energy stored in an electric dipole placed in a uniform electric field based on the work done to rotate it, establishing U = -p · E by setting zero potential energy at 90 degrees.",
+            "mustCover": [
+              "Work done by external torque to rotate a dipole without angular acceleration from initial angle theta_0 to final angle theta_1.",
+              "Potential energy equation U(theta) = -p * E * cos(theta) = -p . E.",
+              "Choice of theta = 90 degrees (pi/2) as the natural zero reference for potential energy.",
+              "Why 90 degrees gives zero reference energy: work done bringing +q and -q from infinity against external field cancels out."
+            ],
+            "keyTerms": [
+              "electric dipole moment",
+              "external field",
+              "torque",
+              "potential energy",
+              "zero reference orientation"
+            ],
+            "formulas": [
+              "tau = p x E",
+              "W = -p * E * (cos(theta_1) - cos(theta_0))",
+              "U(theta) = -p * E * cos(theta) = -p . E"
+            ],
+            "misconceptions": [
+              "Believing that potential energy is zero when the dipole is aligned parallel to the field (theta = 0 degrees), when in reality it is at its minimum value (-pE).",
+              "Confusing torque (proportional to sin theta) with potential energy (proportional to -cos theta)."
+            ],
+            "searchQueries": [
+              "potential energy of electric dipole in uniform field",
+              "electric dipole potential energy dot product derivation",
+              "why is potential energy of dipole zero at 90 degrees"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-9-electrostatics-of-conductors",
+          "ncertRef": "2.9",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Electrostatics of Conductors",
+          "scope": {
+            "summary": "This section introduces the microscopic nature of metallic conductors in electrostatics, focusing on mobile valence electrons and stationary positive ions. It sets the foundation for understanding how free charge carriers respond to external electric fields in solid metals.",
+            "mustCover": [
+              "Metals contain valence electrons that are free to move throughout the bulk material but are bound inside the metal.",
+              "Positive ions consisting of nuclei and bound electrons stay fixed in location while free electrons move randomly.",
+              "An external electric field causes mobile electrons in a metal to drift opposite to the direction of the field."
+            ],
+            "keyTerms": [
+              "Mobile charge carriers",
+              "Free electrons",
+              "Valence electrons",
+              "Metallic conductors"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking that positive ions move through solid metallic conductors alongside free electrons.",
+              "Assuming that free valence electrons can easily escape the boundary of a conductor surface under electrostatic conditions."
+            ],
+            "searchQueries": [
+              "free electrons in metallic conductors",
+              "how charge carriers behave in metal conductors",
+              "electron drift in solid conductors electrostatics"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-9-1-inside-a-conductor-electrostatic-field-is-zero",
+          "ncertRef": "2.9#1",
+          "kind": "point",
+          "parentRef": "2.9",
+          "title": "Inside a Conductor, Electrostatic Field is Zero",
+          "scope": {
+            "summary": "Teaches why the net electric field inside any conductor is zero under electrostatic conditions. It explains how free charge carriers redistribute themselves to completely cancel out internal electric fields.",
+            "mustCover": [
+              "Under electrostatic equilibrium, no current flows inside or on the surface of a conductor.",
+              "Free electrons experience force and drift as long as an electric field exists.",
+              "Charges dynamically redistribute until the net internal electric field becomes exactly zero.",
+              "The cancellation of internal electric fields is a defining physical property of conductors."
+            ],
+            "keyTerms": [
+              "Electrostatic equilibrium",
+              "Free charge carriers",
+              "Electric field cancellation",
+              "Charge redistribution"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking that an external electric field penetrates and persists inside a solid conductor.",
+              "Believing that the internal field is zero only when the conductor is uncharged."
+            ],
+            "searchQueries": [
+              "why electric field inside conductor is zero",
+              "electrostatic field inside a conductor explained",
+              "conductor free charge redistribution electric field"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-9-2-at-the-surface-of-a-charged-conductor-electrostatic-field-is",
+          "ncertRef": "2.9#2",
+          "kind": "point",
+          "parentRef": "2.9",
+          "title": "At the Surface of a Charged Conductor, Electrostatic Field is Normal to the Surface",
+          "scope": {
+            "summary": "Explains why the electric field at the surface of a conductor in electrostatic equilibrium must always be perpendicular to the surface. It demonstrates through proof by contradiction that any parallel field component would drive charge motion, violating the static state.",
+            "mustCover": [
+              "The requirement of electrostatic equilibrium prohibiting continuous surface charge motion",
+              "Proof by contradiction: how a tangential field component would exert a force on free charges",
+              "Conclusion that electric field lines must meet the conductor surface at 90 degrees",
+              "Field strength when surface charge density is zero"
+            ],
+            "keyTerms": [
+              "Normal component",
+              "Tangential component",
+              "Electrostatic equilibrium",
+              "Surface charge density"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking that electric field lines can intersect a conducting surface at oblique angles during static equilibrium",
+              "Assuming free charges on a conductor cannot move when subjected to tangential surface forces"
+            ],
+            "searchQueries": [
+              "why electric field is normal to conductor surface",
+              "electric field perpendicular to charged conductor",
+              "tangential electric field conductor electrostatic equilibrium"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-9-3-the-interior-of-a-conductor-can-have-no-excess-charge-in-the",
+          "ncertRef": "2.9#3",
+          "kind": "point",
+          "parentRef": "2.9",
+          "title": "The Interior of a Conductor Can Have No Excess Charge in the Static Situation",
+          "scope": {
+            "summary": "This section demonstrates that any excess electric charge given to a conductor must reside entirely on its surface during electrostatic equilibrium. Using Gauss's law, it proves that the net charge inside any internal volume of a conductor is strictly zero.",
+            "mustCover": [
+              "In electrostatics, the electric field inside a conductor is zero, resulting in zero net electric flux through any internal Gaussian surface.",
+              "Applying Gauss's law shows that zero enclosed electric flux implies zero net charge within any internal volume element.",
+              "By shrinking the internal Gaussian volume to a point, it follows that no excess charge can exist anywhere in the interior.",
+              "Any added excess charge is forced to relocate exclusively onto the outer surface of the conductor."
+            ],
+            "keyTerms": [
+              "excess charge",
+              "electrostatic equilibrium",
+              "Gauss's law",
+              "electric flux",
+              "Gaussian surface"
+            ],
+            "formulas": [
+              "Q_enclosed = 0 (inside conductor)"
+            ],
+            "misconceptions": [
+              "Thinking that an interior point of a charged conductor contains no charges at all, rather than a equal balance of positive and negative charges.",
+              "Believing excess charges spread uniformly throughout the entire bulk volume of a solid conductor."
+            ],
+            "searchQueries": [
+              "why excess charge resides on surface of conductor",
+              "gauss law charge inside conductor zero proof",
+              "where does excess charge go on a conductor"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-9-4-electrostatic-potential-is-constant-throughout-the-volume-of",
+          "ncertRef": "2.9#4",
+          "kind": "point",
+          "parentRef": "2.9",
+          "title": "Electrostatic Potential is Constant throughout the Volume of a Conductor",
+          "scope": {
+            "summary": "This section explains why the electrostatic potential remains uniform across a conductor's entire volume and surface due to the absence of internal and tangential electric fields. It also clarifies that while each conductor has a constant internal potential, different conductors in a system can have different potential values.",
+            "mustCover": [
+              "Zero internal electric field and zero tangential surface field mean no work is done moving a charge inside or on the conductor",
+              "Zero work between any two internal or surface points means there is no potential difference within the conductor",
+              "A normal electric field at the surface creates a potential difference between the surface and a point just outside",
+              "Different conductors in a given system can each possess distinct constant potential values"
+            ],
+            "keyTerms": [
+              "Equipotential volume",
+              "Potential difference",
+              "Tangential component",
+              "Normal electric field"
+            ],
+            "formulas": [
+              "Delta V = 0 inside conductor"
+            ],
+            "misconceptions": [
+              "Confusing zero electric field inside a conductor with zero electrostatic potential inside it",
+              "Assuming all conductors in a complex system must share the exact same potential"
+            ],
+            "searchQueries": [
+              "why electrostatic potential is constant inside conductor",
+              "electric potential inside versus surface of conductor",
+              "potential difference inside conductor explanation"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-9-5-electric-field-at-the-surface-of-a-charged-conductor",
+          "ncertRef": "2.9#5",
+          "kind": "point",
+          "parentRef": "2.9",
+          "title": "Electric Field at the Surface of a Charged Conductor",
+          "scope": {
+            "summary": "This section derives the expression for the electric field just outside the surface of a charged conductor using Gauss's law with a small cylindrical Gaussian pillbox.",
+            "mustCover": [
+              "Construction of a small Gaussian pillbox partly inside and partly outside the conductor surface",
+              "Zero flux contribution from inside the conductor (where E = 0) and side walls (negligible height)",
+              "Flux contribution coming solely from the outer cap of the pillbox (E * dS)",
+              "Applying Gauss's law to show E = sigma / epsilon_0",
+              "Vector form E = (sigma / epsilon_0) * n_hat, directed radially outward for positive sigma and inward for negative sigma"
+            ],
+            "keyTerms": [
+              "Gaussian pillbox",
+              "surface charge density",
+              "unit normal vector"
+            ],
+            "formulas": [
+              "E = sigma / epsilon_0",
+              "E_vector = (sigma / epsilon_0) * n_hat"
+            ],
+            "misconceptions": [
+              "Confusing the field just outside a conductor surface (sigma / epsilon_0) with the field due to an isolated thin infinite sheet of charge (sigma / 2 * epsilon_0)",
+              "Assuming flux passes through the inner face of the Gaussian pillbox inside the conductor"
+            ],
+            "searchQueries": [
+              "electric field at surface of conductor derivation",
+              "gaussian pillbox electric field conductor",
+              "why electric field at conductor surface is sigma over epsilon zero"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-9-6-electrostatic-shielding",
+          "ncertRef": "2.9#6",
+          "kind": "point",
+          "parentRef": "2.9",
+          "title": "Electrostatic Shielding",
+          "scope": {
+            "summary": "This section explains electrostatic shielding, a phenomenon where the electric field inside a charge-free cavity of a conductor remains zero regardless of external fields or charges on the conductor. It details how this effect isolates the interior space to protect sensitive instruments from external electrical interference.",
+            "mustCover": [
+              "The electric field inside a charge-free cavity within a conductor is zero regardless of the conductor's shape, size, surface charge, or external fields.",
+              "All excess or induced charges reside strictly on the outer surface of a conductor containing a cavity.",
+              "The interior cavity is completely shielded from any outside electrostatic influence.",
+              "Electrostatic shielding is practically applied to protect delicate electrical instruments from external electric fields."
+            ],
+            "keyTerms": [
+              "electrostatic shielding",
+              "conductor cavity"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Believing that electrostatic shielding only applies to symmetrical or spherical cavities rather than cavities of any arbitrary shape.",
+              "Thinking that a sufficiently strong external electric field can force electric lines of force to penetrate inside the cavity."
+            ],
+            "searchQueries": [
+              "electrostatic shielding explained",
+              "electric field inside conductor cavity",
+              "how electrostatic shielding works"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-10-dielectrics-and-polarisation",
+          "ncertRef": "2.10",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Dielectrics and Polarisation",
+          "scope": {
+            "summary": "This section explains how dielectric materials react to external electric fields by developing a net electric dipole moment through polarisation. It details the behavior of polar and non-polar molecules and shows how bound surface charges reduce the internal field inside a dielectric.",
+            "mustCover": [
+              "Difference between conductors (complete field cancellation) and dielectrics (partial field reduction) in an electric field",
+              "Distinction between non-polar molecules (no permanent dipole) and polar molecules (permanent dipole)",
+              "Definition of Polarisation (P) as dipole moment per unit volume",
+              "Linear isotropic dielectrics and electric susceptibility",
+              "Origin of bound surface charge densities (+sigma_p and -sigma_p) that oppose the external field"
+            ],
+            "keyTerms": [
+              "Dielectric",
+              "Polar molecule",
+              "Non-polar molecule",
+              "Polarisation",
+              "Linear isotropic dielectric",
+              "Electric susceptibility",
+              "Bound charge"
+            ],
+            "formulas": [
+              "P = epsilon_0 * chi_e * E"
+            ],
+            "misconceptions": [
+              "Believing that dielectrics completely cancel the internal electric field like conductors do, rather than just reducing it",
+              "Thinking that polarisation generates net free charges inside the bulk volume of the dielectric instead of bound surface charges"
+            ],
+            "searchQueries": [
+              "dielectrics and polarisation physics",
+              "polar vs non polar molecules electric field",
+              "electric susceptibility polarisation explained"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-11-capacitors-and-capacitance",
+          "ncertRef": "2.11",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Capacitors and Capacitance",
+          "scope": {
+            "summary": "This section defines a capacitor as a system of two insulated conductors carrying opposite charges and introduces capacitance as the constant ratio of charge to potential difference. It also explains the physical factors determining capacitance, the unit Farad, and how dielectric breakdown limits maximum charge storage.",
+            "mustCover": [
+              "A capacitor consists of two conductors with charges +Q and -Q, making the net charge zero while Q is defined as the capacitor's charge.",
+              "Potential difference V is directly proportional to charge Q, making the ratio C = Q/V a constant called capacitance.",
+              "Capacitance depends solely on geometric layout (shape, size, separation) and the intervening medium, remaining independent of Q or V.",
+              "Dielectric strength is the maximum electric field an insulating medium can withstand before ionization and charge leakage occur."
+            ],
+            "keyTerms": [
+              "Capacitor",
+              "Capacitance",
+              "Farad",
+              "Dielectric strength",
+              "Dielectric breakdown"
+            ],
+            "formulas": [
+              "C = Q / V",
+              "1 F = 1 C V^-1"
+            ],
+            "misconceptions": [
+              "Thinking that increasing the charge Q increases the capacitance C of a given capacitor.",
+              "Believing the net charge of a capacitor is Q rather than zero.",
+              "Assuming any amount of charge can be stored on a capacitor simply by raising the applied potential difference indefinitely."
+            ],
+            "searchQueries": [
+              "what is capacitance physics explained",
+              "capacitance Q over V constant explained",
+              "dielectric strength and capacitor breakdown limits"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-12-the-parallel-plate-capacitor",
+          "ncertRef": "2.12",
+          "kind": "section",
+          "parentRef": null,
+          "title": "The Parallel Plate Capacitor",
+          "scope": {
+            "summary": "Explains how a parallel plate capacitor produces a uniform electric field between two oppositely charged plates. It derives the fundamental geometric capacitance formula, C = ε₀A/d, and illustrates why a farad is an extremely large unit in practice.",
+            "mustCover": [
+              "Cancellation of electric field in outer regions and addition in the space between plates",
+              "Field uniformity condition (d² << A) and the phenomenon of field fringing at plate edges",
+              "Derivation of potential difference between plates as V = Ed",
+              "Derivation of capacitance formula C = ε₀A/d and its sole dependence on plate geometry",
+              "Practical scale demonstration showing why 1 Farad requires impractically massive plate dimensions"
+            ],
+            "keyTerms": [
+              "parallel plate capacitor",
+              "fringing of the field",
+              "surface charge density",
+              "vacuum permittivity"
+            ],
+            "formulas": [
+              "E = sigma / epsilon_0 = Q / (epsilon_0 * A)",
+              "V = E * d = (Q * d) / (epsilon_0 * A)",
+              "C = (epsilon_0 * A) / d"
+            ],
+            "misconceptions": [
+              "Thinking that capacitance C increases when charge Q increases, rather than being determined purely by geometry",
+              "Believing that an electric field exists in the space outside the two plates",
+              "Assuming the electric field remains completely uniform right up to the plate boundaries without fringing"
+            ],
+            "searchQueries": [
+              "parallel plate capacitor capacitance derivation",
+              "why is electric field zero outside parallel plate capacitor",
+              "fringing effect parallel plate capacitor explained"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-13-effect-of-dielectric-on-capacitance",
+          "ncertRef": "2.13",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Effect of Dielectric on Capacitance",
+          "scope": {
+            "summary": "This section explains how inserting a dielectric material between capacitor plates reduces the net electric field and potential difference, thereby increasing the capacitance by a factor known as the dielectric constant.",
+            "mustCover": [
+              "Induced surface charge density (sigma_p) opposes the plate charges, reducing the net electric field inside the dielectric to E0 / K.",
+              "The reduced electric field lowers the potential difference V across the plates for a fixed charge Q.",
+              "Capacitance increases from its vacuum value C0 to C = K * C0, where K is the dielectric constant (K > 1).",
+              "The permittivity of the medium is defined as epsilon = epsilon_0 * K."
+            ],
+            "keyTerms": [
+              "Dielectric constant",
+              "Permittivity of medium",
+              "Induced surface charge density"
+            ],
+            "formulas": [
+              "E = (sigma - sigma_p) / epsilon_0 = E_0 / K",
+              "V = V_0 / K",
+              "C = K * C_0",
+              "epsilon = epsilon_0 * K"
+            ],
+            "misconceptions": [
+              "Believing that a weaker electric field inside the dielectric reduces the capacitor's ability to store charge, when it actually increases capacitance.",
+              "Assuming the dielectric constant K can be less than 1 or varies with the applied charge."
+            ],
+            "searchQueries": [
+              "effect of dielectric on capacitance parallel plate capacitor",
+              "how dielectric increases capacitance physics",
+              "dielectric constant formula parallel plate capacitor"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-14-combination-of-capacitors",
+          "ncertRef": "2.14",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Combination of Capacitors",
+          "scope": {
+            "summary": "This section introduces how multiple individual capacitors can be arranged together to achieve a desired overall effective capacitance. It sets up the concept that the resulting total capacitance depends entirely on the geometric configuration of the connection.",
+            "mustCover": [
+              "Concept of combining multiple capacitors to create a system with a single effective capacitance",
+              "Dependence of effective capacitance on the specific arrangement of the individual components"
+            ],
+            "keyTerms": [
+              "Effective capacitance",
+              "Combination of capacitors"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Believing that the total capacitance of a combination is always just the direct sum of individual capacitances regardless of how they are connected."
+            ],
+            "searchQueries": [
+              "combination of capacitors explained",
+              "what is effective capacitance",
+              "equivalent capacitance basics"
+            ],
+            "containerOnly": true
+          }
+        },
+        {
+          "id": "2-14-1-capacitors-in-series",
+          "ncertRef": "2.14.1",
+          "kind": "subsection",
+          "parentRef": "2.14",
+          "title": "Capacitors in Series",
+          "scope": {
+            "summary": "This section derives how capacitors combine in series, showing that each capacitor carries the same charge while the total voltage splits across them. It introduces the reciprocal formula to calculate equivalent capacitance for two or more capacitors.",
+            "mustCover": [
+              "Every capacitor connected in series carries the exact same magnitude of charge Q",
+              "The total potential drop across the combination is the sum of potential drops across individual capacitors (V = V1 + V2 + ...)",
+              "Electrostatic equilibrium prevents continuous current in connecting wires, maintaining charge equality on intermediate plates",
+              "The reciprocal of equivalent capacitance equals the sum of reciprocals of individual capacitances (1/C = 1/C1 + 1/C2 + ...)"
+            ],
+            "keyTerms": [
+              "Capacitors in series",
+              "Effective capacitance",
+              "Potential drop",
+              "Reciprocal sum"
+            ],
+            "formulas": [
+              "V = V1 + V2 = Q/C1 + Q/C2",
+              "1/C = 1/C1 + 1/C2",
+              "1/C = 1/C1 + 1/C2 + ... + 1/Cn"
+            ],
+            "misconceptions": [
+              "Believing that charge is divided among capacitors in a series circuit instead of being identical on each",
+              "Thinking equivalent capacitance in series is larger than the individual capacitances when it is actually smaller than the smallest one",
+              "Assuming potential drop across every capacitor in series is equal regardless of individual capacitance values"
+            ],
+            "searchQueries": [
+              "capacitors in series visual derivation",
+              "why charge is same in series capacitors",
+              "equivalent capacitance in series rule"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-14-2-capacitors-in-parallel",
+          "ncertRef": "2.14.2",
+          "kind": "subsection",
+          "parentRef": "2.14",
+          "title": "Capacitors in Parallel",
+          "scope": {
+            "summary": "This section explains how parallel capacitors share the same voltage while storing distinct charges, resulting in a total equivalent capacitance equal to the sum of individual capacitances.",
+            "mustCover": [
+              "In a parallel combination, every capacitor experiences the exact same potential difference.",
+              "The total charge supplied by the source is the sum of charges stored on each capacitor.",
+              "The effective capacitance of parallel capacitors is the direct algebraic sum of their individual capacitances."
+            ],
+            "keyTerms": [
+              "Parallel combination",
+              "Equivalent capacitance",
+              "Potential difference",
+              "Total charge"
+            ],
+            "formulas": [
+              "Q = Q1 + Q2 + ... + Qn",
+              "C = C1 + C2 + ... + Cn"
+            ],
+            "misconceptions": [
+              "Thinking voltage divides across parallel capacitors as it does in series.",
+              "Confusing the parallel combination rule for capacitors (direct sum) with that of resistors (reciprocal sum)."
+            ],
+            "searchQueries": [
+              "capacitors in parallel equivalent capacitance",
+              "parallel combination of capacitors explained",
+              "why potential difference is same in parallel capacitors"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "2-15-energy-stored-in-a-capacitor",
+          "ncertRef": "2.15",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Energy Stored in a Capacitor",
+          "scope": {
+            "summary": "This section derives the electrostatic potential energy stored in a capacitor by calculating the work done during its charging process. It introduces the formulas for stored energy, defines the electric field energy density, and explains energy dissipation during charge redistribution.",
+            "mustCover": [
+              "Derivation of stored energy by integrating incremental work done (dW = V' dQ') to move charge between conductors",
+              "Three equivalent mathematical expressions for total stored energy: U = Q^2/(2C) = (1/2)CV^2 = (1/2)QV",
+              "Storage of energy within the electric field located in the volume between capacitor plates",
+              "General formula for electric field energy density: u = (1/2)epsilon_0 E^2",
+              "Loss of electrostatic energy as heat and radiation when connecting a charged capacitor to an uncharged one"
+            ],
+            "keyTerms": [
+              "Energy stored in a capacitor",
+              "Electric energy density",
+              "Transient current",
+              "Infinitesimal charge"
+            ],
+            "formulas": [
+              "U = Q^2 / (2 * C) = (1/2) * C * V^2 = (1/2) * Q * V",
+              "u = (1/2) * epsilon_0 * E^2",
+              "dW = V' * dQ'"
+            ],
+            "misconceptions": [
+              "Believing that total electrostatic energy is conserved when sharing charge between capacitors simply because charge is conserved.",
+              "Assuming energy density formula u = (1/2)epsilon_0 E^2 applies strictly to parallel plate capacitors instead of any electric field.",
+              "Thinking energy is stored physically on the metal plates rather than within the electric field between them."
+            ],
+            "searchQueries": [
+              "energy stored in a capacitor derivation",
+              "electric field energy density derivation",
+              "energy loss connecting two capacitors"
+            ],
+            "containerOnly": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch03-current-electricity",
+      "number": 3,
+      "title": "Current Electricity",
+      "indexLevel": "absolute",
+      "topics": [
+        {
+          "id": "3-1-introduction",
+          "ncertRef": "3.1",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Introduction",
+          "scope": {
+            "summary": "This section introduces electric current as the movement of electric charges, contrasting transient natural phenomena like lightning with the steady currents that power daily electronic devices.",
+            "mustCover": [
+              "Transition from electrostatics (charges at rest) to electrodynamics (charges in motion)",
+              "Definition of electric current as moving charges",
+              "Contrast between non-steady (transient) currents like lightning and steady currents in battery-operated devices",
+              "Analogy comparing steady electric current to a smoothly flowing river"
+            ],
+            "keyTerms": [
+              "Electric current",
+              "Steady current",
+              "Transient current"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Assuming that all electric currents flow continuously and steadily without variation.",
+              "Believing atmospheric discharges like lightning are fundamentally different from currents powering household items."
+            ],
+            "searchQueries": [
+              "steady vs non steady electric current",
+              "lightning transient electric current",
+              "what makes electric current steady"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-2-electric-current",
+          "ncertRef": "3.2",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Electric Current",
+          "scope": {
+            "summary": "This section introduces electric current as the net rate of charge flowing across a cross-sectional area over time. It distinguishes between steady current and instantaneous current and illustrates typical magnitudes of current in natural and practical contexts.",
+            "mustCover": [
+              "Net charge flow across an area taking into account both positive and negative charge movements",
+              "Definition of steady electric current as total net charge divided by time",
+              "Definition of instantaneous electric current as the time derivative of charge flow",
+              "SI unit of current (Ampere) and practical scales from nerve impulses to lightning strikes"
+            ],
+            "keyTerms": [
+              "Electric current",
+              "Steady current",
+              "Instantaneous current",
+              "Ampere",
+              "Net charge"
+            ],
+            "formulas": [
+              "I = q / t",
+              "I(t) = lim(delta t -> 0) (delta Q / delta t)"
+            ],
+            "misconceptions": [
+              "Assuming current depends only on positive charge flow rather than net charge movement",
+              "Confusing steady current with instantaneous current when the charge flow rate varies over time"
+            ],
+            "searchQueries": [
+              "what is electric current flow of charge",
+              "steady vs instantaneous electric current",
+              "electric current definition and formula"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-3-electric-currents-in-conductors",
+          "ncertRef": "3.3",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Electric Currents in Conductors",
+          "scope": {
+            "summary": "This section explains how free electrons inside solid conductors respond to electric fields, illustrating why thermal motion yields zero net current and how maintaining an electric field creates continuous current.",
+            "mustCover": [
+              "Distinction between charge carriers in metals (free electrons) and electrolytic solutions (both positive and negative ions)",
+              "Why random directions of thermal velocity cause zero net electric current when no electric field is present",
+              "Creation of a short-lived transient current as moving electrons neutralize static surface charges on a conductor",
+              "Need for a continuous supply of charge from a cell or battery to maintain a steady electric field and persistent current"
+            ],
+            "keyTerms": [
+              "Conductors",
+              "Free electrons",
+              "Thermal motion",
+              "Transient current",
+              "Steady current"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking electrons are completely stationary inside a conductor when no external electric field is applied",
+              "Believing that placing static charges on conductor ends produces a permanent electric current without a power source"
+            ],
+            "searchQueries": [
+              "electron movement in conductors with and without electric field",
+              "transient vs continuous current in conductors",
+              "why thermal velocity of electrons gives zero net current"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-4-ohms-law",
+          "ncertRef": "3.4",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Ohm's Law",
+          "scope": {
+            "summary": "This section introduces Ohm's law, explaining how voltage, current, and resistance are related, and how resistance depends on a conductor's dimensions and material resistivity. It also derives the microscopic vector form of Ohm's law relating current density, electric field, and conductivity.",
+            "mustCover": [
+              "Ohm's law relation V = RI and the definition of resistance R in ohms",
+              "Derivation of geometry dependence showing R is proportional to length and inversely proportional to cross-sectional area",
+              "Definition of resistivity (rho) as an intrinsic material property independent of dimensions",
+              "Definition of current density (j = I/A) as a vector quantity aligned with the electric field",
+              "Derivation of the microscopic vector form of Ohm's law: j = sigma * E where conductivity sigma = 1/rho"
+            ],
+            "keyTerms": [
+              "Ohm's Law",
+              "Resistance",
+              "Resistivity",
+              "Current density",
+              "Conductivity"
+            ],
+            "formulas": [
+              "V = R * I",
+              "R = rho * l / A",
+              "j = I / A",
+              "E = j * rho",
+              "j = sigma * E",
+              "sigma = 1 / rho"
+            ],
+            "misconceptions": [
+              "Believing that resistivity changes when a wire is stretched or cut, rather than remaining constant for a given material",
+              "Assuming electric current itself is a vector, instead of current density being the vector quantity",
+              "Confusing resistance (which depends on geometry) with resistivity (which depends only on the material)"
+            ],
+            "searchQueries": [
+              "ohms law vector form microscopic relation",
+              "how resistance depends on length and area derivation",
+              "current density and electric field j sigma E relation"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-5-drift-of-electrons-and-the-origin-of-resistivity",
+          "ncertRef": "3.5",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Drift of Electrons and the Origin of Resistivity",
+          "scope": {
+            "summary": "This section explains how an external electric field causes electrons in a conductor to drift with a constant average velocity despite frequent collisions. It derives microscopic expressions for current density and electrical conductivity, providing a theoretical foundation for Ohm's law.",
+            "mustCover": [
+              "Thermal motion of electrons results in zero average velocity due to random directions",
+              "Applied electric field accelerates electrons between random collisions occurring over average relaxation time tau",
+              "Derivation of drift velocity equation: vd = -e * E * tau / m",
+              "Relationship between electric current and drift velocity: I = n * e * A * vd",
+              "Microscopic origin of Ohm's law giving conductivity as sigma = n * e^2 * tau / m"
+            ],
+            "keyTerms": [
+              "drift velocity",
+              "relaxation time",
+              "current density",
+              "electrical conductivity",
+              "electron collisions"
+            ],
+            "formulas": [
+              "a = -e * E / m",
+              "vd = -e * E * tau / m",
+              "I = n * e * A * vd",
+              "j = (n * e^2 * tau / m) * E",
+              "sigma = n * e^2 * tau / m"
+            ],
+            "misconceptions": [
+              "Thinking electrons move at the speed of light along a wire, when in reality their drift speed is extremely slow (around millimeters per second)",
+              "Believing electrons continuously accelerate in a conductor rather than maintaining a constant steady average drift speed due to collisions",
+              "Confusing the slow drift speed of electrons with the near-light speed propagation of the electric field signal"
+            ],
+            "searchQueries": [
+              "drift velocity electron conduction explained",
+              "derivation of microscopic ohms law physics",
+              "relaxation time and electrical conductivity formula"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-5-1-mobility",
+          "ncertRef": "3.5.1",
+          "kind": "subsection",
+          "parentRef": "3.5",
+          "title": "Mobility",
+          "scope": {
+            "summary": "This section defines charge carrier mobility as the magnitude of drift velocity acquired per unit electric field. It explains how mobility varies across different conducting media like metals, gases, and electrolytes, and relates it mathematically to relaxation time.",
+            "mustCover": [
+              "Identification of charge carriers in metals, gases, and electrolytes",
+              "Definition of mobility as the magnitude of drift velocity per unit electric field",
+              "Mathematical relation between mobility, relaxation time, charge, and mass",
+              "SI unit of mobility and its conversion to practical units",
+              "The fact that mobility is always a positive quantity"
+            ],
+            "keyTerms": [
+              "Mobility",
+              "Drift velocity",
+              "Charge carriers",
+              "Relaxation time",
+              "Collision time"
+            ],
+            "formulas": [
+              "mu = |v_d| / E",
+              "mu = (e * tau) / m"
+            ],
+            "misconceptions": [
+              "Assuming mobility can be negative for electrons because of their negative charge, whereas mobility is defined using the magnitude of drift velocity and is always positive.",
+              "Believing that electrons are the primary charge carriers in all materials, ignoring ions in electrolytes and gases."
+            ],
+            "searchQueries": [
+              "what is mobility of charge carriers",
+              "drift velocity per unit electric field mobility formula",
+              "mobility relation with relaxation time physics"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-6-limitations-of-ohms-law",
+          "ncertRef": "3.6",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Limitations of Ohm's Law",
+          "scope": {
+            "summary": "This section explains the conditions under which Ohm's law fails to hold true for certain materials and electronic devices. It categorizes non-ohmic behaviors into non-linear current-voltage responses, direction-dependent conduction, and multi-valued voltage states.",
+            "mustCover": [
+              "Ohm's law is an empirical observation rather than a fundamental universal law of nature.",
+              "Non-linear V-I behavior where current stops being directly proportional to applied potential difference.",
+              "Polarity dependence where reversing the direction of applied voltage alters the magnitude of current, such as in p-n junction diodes.",
+              "Non-unique relationship between voltage and current where a single current value corresponds to multiple voltages, as seen in materials like Gallium Arsenide (GaAs)."
+            ],
+            "keyTerms": [
+              "Non-ohmic behavior",
+              "V-I characteristics",
+              "Diode",
+              "Gallium Arsenide (GaAs)",
+              "Non-linear resistance"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Thinking that Ohm's law is a fundamental law of physics that applies universally to all materials and circuits.",
+              "Assuming that reversing the polarity of a power supply always produces an equal current in the opposite direction."
+            ],
+            "searchQueries": [
+              "limitations of ohms law explained",
+              "non ohmic devices examples",
+              "vi characteristics non ohmic materials"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-7-resistivity-of-various-materials",
+          "ncertRef": "3.7",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Resistivity of Various Materials",
+          "scope": {
+            "summary": "Materials are categorized into conductors, semiconductors, and insulators based on their electrical resistivity ranges. Semiconductors uniquely show a drop in resistivity with rising temperature and can be modified by adding impurities.",
+            "mustCover": [
+              "Classification of materials into conductors, semiconductors, and insulators based on resistivity order",
+              "Typical resistivity ranges for metals (10^-8 to 10^-6 ohm-meter) compared to insulators (up to 10^18 times higher)",
+              "Behavior of semiconductors: resistivity decreases as temperature increases",
+              "Control of semiconductor resistivity using small amounts of added impurities for electronic applications"
+            ],
+            "keyTerms": [
+              "Resistivity",
+              "Conductors",
+              "Semiconductors",
+              "Insulators",
+              "Impurities"
+            ],
+            "formulas": [],
+            "misconceptions": [
+              "Assuming semiconductor resistivity increases with temperature just like conductor resistivity",
+              "Believing insulators and conductors have overlapping resistivity ranges",
+              "Thinking semiconductor resistivity is a fixed property that cannot be intentionally altered"
+            ],
+            "searchQueries": [
+              "resistivity of conductors semiconductors and insulators",
+              "temperature dependence of semiconductor resistivity",
+              "resistivity range of metals vs insulators"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-8-temperature-dependence-of-resistivity",
+          "ncertRef": "3.8",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Temperature Dependence of Resistivity",
+          "scope": {
+            "summary": "This section explains how temperature affects the resistivity of different materials, introducing the temperature coefficient of resistivity for metals, alloys, and semiconductors. It also provides a microscopic explanation based on free electron density and collision relaxation time.",
+            "mustCover": [
+              "Linear temperature dependence formula for metals using the temperature coefficient alpha.",
+              "Why alloys like nichrome and manganin have nearly temperature-independent resistivity, making them ideal for standard resistors.",
+              "The contrasting behavior of semiconductors, whose resistivity decreases with increasing temperature.",
+              "Microscopic mechanism involving carrier density (n) and relaxation time (tau) to explain these differences."
+            ],
+            "keyTerms": [
+              "Temperature coefficient of resistivity",
+              "Relaxation time",
+              "Carrier density",
+              "Standard resistors",
+              "Semiconductor resistivity"
+            ],
+            "formulas": [
+              "rho_T = rho_0 * [1 + alpha * (T - T_0)]",
+              "rho = m / (n * e^2 * tau)"
+            ],
+            "misconceptions": [
+              "Believing that resistivity always increases with temperature for all types of materials.",
+              "Assuming the linear resistivity formula applies accurately at extremely low temperatures near absolute zero."
+            ],
+            "searchQueries": [
+              "temperature dependence of resistivity physics",
+              "why semiconductor resistivity decreases with temperature",
+              "temperature coefficient of resistivity formula"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-9-electrical-energy-power",
+          "ncertRef": "3.9",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Electrical Energy, Power",
+          "scope": {
+            "summary": "This section explains how moving charges transfer electrical potential energy into thermal energy through collisions with lattice atoms, deriving the fundamental power dissipation formulas and showing why high voltage reduces power loss in long-distance electrical transmission.",
+            "mustCover": [
+              "Microscopic mechanism of heating: charge carrier potential energy converted to lattice vibrations via collisions",
+              "Derivation of energy dissipated (DW = V * I * Dt) and power dissipated (P = V * I)",
+              "Ohmic loss equations in terms of resistance (P = I^2 * R = V^2 / R)",
+              "Chemical energy of the source maintaining steady current and supplying power",
+              "Power transmission loss formula (Pc = P^2 * Rc / V^2) demonstrating why transmission occurs at high voltages"
+            ],
+            "keyTerms": [
+              "Electrical power",
+              "Ohmic loss",
+              "Heat dissipation",
+              "Transmission lines",
+              "Drift collisions"
+            ],
+            "formulas": [
+              "P = V * I",
+              "P = I^2 * R",
+              "P = V^2 / R",
+              "Pc = (P^2 * Rc) / V^2"
+            ],
+            "misconceptions": [
+              "Believing charges freely accelerate down a conductor without energy loss, rather than moving at a constant average drift speed due to repeated collisions.",
+              "Assuming power loss in transmission lines increases with voltage because P = V^2 / R, forgetting that delivered power P is constant, making cable power loss Pc inversely proportional to V^2."
+            ],
+            "searchQueries": [
+              "why high voltage power transmission reduces line loss",
+              "microscopic mechanism of joule heating in conductors",
+              "ohmic loss power dissipation formula explained"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-10-cells-emf-internal-resistance",
+          "ncertRef": "3.10",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Cells, EMF, Internal Resistance",
+          "scope": {
+            "summary": "This section explains how electric cells maintain steady current using chemical reactions, defining electromotive force (EMF) and internal resistance. It details the mathematical relationship between EMF, terminal potential difference, internal resistance, and external circuit current.",
+            "mustCover": [
+              "Definition of EMF as the potential difference across a cell's terminals in an open circuit when no current flows",
+              "Clarification that EMF is a potential difference, not a mechanical force",
+              "Origin and effect of internal resistance (r) within the electrolytic solution",
+              "The terminal voltage formula V = e - I*r when current flows through a load",
+              "Maximum theoretical current formula I_max = e / r when external resistance is zero"
+            ],
+            "keyTerms": [
+              "Electromotive force (EMF)",
+              "Internal resistance",
+              "Electrolyte",
+              "Terminal potential difference",
+              "Open circuit"
+            ],
+            "formulas": [
+              "e = V+ + V-",
+              "V = e - I*r",
+              "I = e / (R + r)",
+              "I_max = e / r"
+            ],
+            "misconceptions": [
+              "Believing electromotive force (EMF) is a physical force measured in Newtons rather than potential difference in Volts",
+              "Assuming terminal potential difference across a cell is always equal to its EMF regardless of whether current is flowing"
+            ],
+            "searchQueries": [
+              "what is emf and internal resistance",
+              "difference between emf and terminal voltage",
+              "internal resistance of a cell formula"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-11-cells-in-series-and-in-parallel",
+          "ncertRef": "3.11",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Cells in Series and in Parallel",
+          "scope": {
+            "summary": "This section explains how to replace multiple cells connected in series or parallel with a single equivalent cell having an equivalent electromotive force and internal resistance.",
+            "mustCover": [
+              "Series combination of cells: addition of emfs and internal resistances when oriented in the same direction",
+              "Effect of reversing a cell's polarity in a series combination, causing its emf to be subtracted",
+              "Parallel combination of cells: splitting of total current and equal terminal potential difference across parallel branches",
+              "Formula for equivalent internal resistance in parallel: 1/req = sum(1/ri)",
+              "Formula for equivalent emf in parallel: eeq/req = sum(ei/ri) and sign change for reversed polarities"
+            ],
+            "keyTerms": [
+              "equivalent emf",
+              "equivalent internal resistance",
+              "series combination of cells",
+              "parallel combination of cells",
+              "opposing polarity"
+            ],
+            "formulas": [
+              "eeq = e1 + e2 + ... + en (series)",
+              "req = r1 + r2 + ... + rn (series)",
+              "1/req = 1/r1 + 1/r2 + ... + 1/rn (parallel)",
+              "eeq/req = e1/r1 + e2/r2 + ... + en/rn (parallel)"
+            ],
+            "misconceptions": [
+              "Assuming parallel cells simply add their emfs together like cells in series",
+              "Forgetting to subtract a cell's emf when it is connected with reversed polarity",
+              "Confusing the equivalent resistance of external resistors with the internal resistance combination of cells"
+            ],
+            "searchQueries": [
+              "cells in series and parallel equivalent emf",
+              "how to find equivalent internal resistance of cells",
+              "combination of cells formula parallel connection"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-12-kirchhoffs-rules",
+          "ncertRef": "3.12",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Kirchhoff's Rules",
+          "scope": {
+            "summary": "This introductory section explains why complex electrical networks require systematic labeling conventions beyond basic series and parallel formulas. It details how to assign initial current directions with arrows and set up potential difference expressions for cells.",
+            "mustCover": [
+              "Inadequacy of standard series and parallel formulas for complex resistor networks",
+              "Assigning arbitrary directional arrows and variable symbols to currents in circuit branches",
+              "Physical meaning of a negative calculated current value as flow opposite to the assumed arrow",
+              "Determining cell potential difference V = e - Ir or V = e + Ir based on current direction relative to cell terminals"
+            ],
+            "keyTerms": [
+              "complex circuits",
+              "current labeling",
+              "arrow direction",
+              "terminal potential difference",
+              "internal resistance"
+            ],
+            "formulas": [
+              "V = e - Ir",
+              "V = e + Ir"
+            ],
+            "misconceptions": [
+              "Thinking that picking the 'wrong' initial direction arrow invalidates the circuit analysis instead of just resulting in a negative magnitude.",
+              "Assuming cell terminal potential difference is always less than its EMF, neglecting the case where current enters the positive electrode (charging)."
+            ],
+            "searchQueries": [
+              "how to label current direction in electric circuits",
+              "circuit sign convention current arrow negative value",
+              "terminal voltage cell charging vs discharging formula"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-12-a-kirchhoffs-junction-rule",
+          "ncertRef": "3.12#a",
+          "kind": "point",
+          "parentRef": "3.12",
+          "title": "Kirchhoff's Junction Rule",
+          "scope": {
+            "summary": "Kirchhoff's Junction Rule states that the total current entering any electrical node equals the total current leaving it. It is a direct consequence of the conservation of electric charge, ensuring no charge accumulates at any point in a steady-state circuit.",
+            "mustCover": [
+              "Sum of currents entering a junction equals the sum of currents leaving it",
+              "Rule applies to both multi-branch junctions and any individual point along a line",
+              "Physical basis is the law of conservation of electric charge",
+              "Assumption of steady currents meaning charge does not accumulate at any node"
+            ],
+            "keyTerms": [
+              "Junction rule",
+              "Kirchhoff's first rule",
+              "Junction",
+              "Charge conservation",
+              "Steady current"
+            ],
+            "formulas": [
+              "Sum of I_in = Sum of I_out",
+              "Sigma I = 0"
+            ],
+            "misconceptions": [
+              "Thinking electric charge can build up or get stored at a circuit junction in a steady current condition",
+              "Believing the junction rule only applies to nodes with three or more wires rather than any point on a conductor"
+            ],
+            "searchQueries": [
+              "Kirchhoff's junction rule explained",
+              "Kirchhoff's first law conservation of charge",
+              "junction rule current electricity concept"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-12-b-kirchhoffs-loop-rule",
+          "ncertRef": "3.12#b",
+          "kind": "point",
+          "parentRef": "3.12",
+          "title": "Kirchhoff's Loop Rule",
+          "scope": {
+            "summary": "Kirchhoff's Loop Rule states that the algebraic sum of potential differences around any closed circuit loop equals zero. It stems from the conservative nature of electric potential and provides a systematic method for solving complex networks.",
+            "mustCover": [
+              "Definition of Kirchhoff's loop rule (second rule)",
+              "Derivation basis: path independence of electric potential and conservation of energy",
+              "Sign convention rules when traversing across resistors and electromotive force sources",
+              "Formulating independent linear equations from loops to solve for unknown branch currents"
+            ],
+            "keyTerms": [
+              "Kirchhoff's Loop Rule",
+              "Kirchhoff's Second Rule",
+              "Closed Loop",
+              "Potential Difference",
+              "Conservation of Energy"
+            ],
+            "formulas": [
+              "sum of Delta V = 0"
+            ],
+            "misconceptions": [
+              "Confusing sign conventions for potential changes when traversing a resistor with versus against current flow",
+              "Believing that equations from every arbitrarily chosen loop in a circuit will be linearly independent"
+            ],
+            "searchQueries": [
+              "kirchhoffs loop rule explained",
+              "how to apply kirchhoffs second law",
+              "kirchhoff loop rule sign convention tutorial"
+            ],
+            "containerOnly": false
+          }
+        },
+        {
+          "id": "3-13-wheatstone-bridge",
+          "ncertRef": "3.13",
+          "kind": "section",
+          "parentRef": null,
+          "title": "Wheatstone Bridge",
+          "scope": {
+            "summary": "This section introduces the Wheatstone bridge circuit and derives its null-deflection balance condition using Kirchhoff's rules. It explains how this four-resistor network is used practically to calculate an unknown resistance.",
+            "mustCover": [
+              "Four-resistor layout consisting of two distinct paths connected by a battery arm and a galvanometer arm",
+              "Definition of a balanced bridge where current through the galvanometer is zero",
+              "Derivation of the balance condition ratio using Kirchhoff's loop and junction rules",
+              "Practical application of using three known resistors to determine one unknown resistance"
+            ],
+            "keyTerms": [
+              "Wheatstone bridge",
+              "battery arm",
+              "galvanometer arm",
+              "balanced bridge",
+              "null deflection"
+            ],
+            "formulas": [
+              "R2 / R1 = R4 / R3",
+              "R4 = R3 * (R2 / R1)"
+            ],
+            "misconceptions": [
+              "Believing zero current flows through the galvanometer under all circuit conditions, rather than only when balanced",
+              "Misidentifying which pair of resistor ratios are equal by pairing adjacent arms incorrectly"
+            ],
+            "searchQueries": [
+              "wheatstone bridge balance condition derivation",
+              "how wheatstone bridge works physics",
+              "wheatstone bridge null deflection resistance formula"
+            ],
+            "containerOnly": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch04-moving-charges-magnetism",
+      "number": 4,
+      "title": "Moving Charges and Magnetism",
+      "topics": [
+        {
+          "id": "lorentz-force",
+          "title": "Magnetic Force and the Lorentz Force"
+        },
+        {
+          "id": "motion-in-magnetic-field",
+          "title": "Motion of a Charged Particle in a Magnetic Field"
+        },
+        {
+          "id": "biot-savart-law",
+          "title": "Biot-Savart Law and the Field on the Axis of a Circular Loop"
+        },
+        {
+          "id": "amperes-law-solenoid",
+          "title": "Ampere's Circuital Law and the Solenoid"
+        },
+        {
+          "id": "moving-coil-galvanometer",
+          "title": "Torque on a Current Loop and the Moving Coil Galvanometer"
+        }
+      ]
+    },
+    {
+      "id": "ch05-magnetism-matter",
+      "number": 5,
+      "title": "Magnetism and Matter",
+      "topics": [
+        {
+          "id": "bar-magnet-dipole",
+          "title": "The Bar Magnet as an Equivalent Solenoid and Magnetic Dipole"
+        },
+        {
+          "id": "gauss-law-magnetism",
+          "title": "Gauss's Law for Magnetism"
+        },
+        {
+          "id": "magnetic-materials",
+          "title": "Magnetisation, Intensity and Dia-, Para- and Ferromagnetism"
+        }
+      ]
+    },
+    {
+      "id": "ch06-electromagnetic-induction",
+      "number": 6,
+      "title": "Electromagnetic Induction",
+      "topics": [
+        {
+          "id": "faradays-law",
+          "title": "Magnetic Flux and Faraday's Law of Induction"
+        },
+        {
+          "id": "lenzs-law",
+          "title": "Lenz's Law and Conservation of Energy"
+        },
+        {
+          "id": "motional-emf-eddy-currents",
+          "title": "Motional EMF"
+        },
+        {
+          "id": "self-mutual-inductance",
+          "title": "Self and Mutual Inductance"
+        },
+        {
+          "id": "ac-generator",
+          "title": "The AC Generator"
+        }
+      ]
+    },
+    {
+      "id": "ch07-alternating-current",
+      "number": 7,
+      "title": "Alternating Current",
+      "topics": [
+        {
+          "id": "ac-rms-phasors",
+          "title": "AC Voltage, RMS Values and Phasors"
+        },
+        {
+          "id": "lcr-circuit-resonance",
+          "title": "Series LCR Circuit and Resonance"
+        },
+        {
+          "id": "power-factor",
+          "title": "Power in AC Circuits and the Power Factor"
+        },
+        {
+          "id": "transformer",
+          "title": "Transformers"
+        }
+      ]
+    },
+    {
+      "id": "ch08-electromagnetic-waves",
+      "number": 8,
+      "title": "Electromagnetic Waves",
+      "topics": [
+        {
+          "id": "displacement-current",
+          "title": "Displacement Current and Maxwell's Equations"
+        },
+        {
+          "id": "em-wave-nature",
+          "title": "Nature and Sources of Electromagnetic Waves"
+        },
+        {
+          "id": "em-spectrum",
+          "title": "The Electromagnetic Spectrum"
+        }
+      ]
+    },
+    {
+      "id": "ch09-ray-optics",
+      "number": 9,
+      "title": "Ray Optics and Optical Instruments",
+      "topics": [
+        {
+          "id": "reflection-spherical-mirrors",
+          "title": "Reflection by Spherical Mirrors and the Mirror Equation"
+        },
+        {
+          "id": "refraction-total-internal-reflection",
+          "title": "Refraction and Total Internal Reflection"
+        },
+        {
+          "id": "lenses-lensmaker",
+          "title": "Refraction at Spherical Surfaces, Lenses and the Lens Maker's Formula"
+        },
+        {
+          "id": "prism-dispersion",
+          "title": "Refraction Through a Prism"
+        },
+        {
+          "id": "microscope-telescope",
+          "title": "Optical Instruments: Microscope and Telescope"
+        }
+      ]
+    },
+    {
+      "id": "ch10-wave-optics",
+      "number": 10,
+      "title": "Wave Optics",
+      "topics": [
+        {
+          "id": "huygens-principle",
+          "title": "Huygens Principle and Refraction and Reflection of Plane Waves"
+        },
+        {
+          "id": "youngs-double-slit",
+          "title": "Coherent Sources and Young's Double Slit Experiment"
+        },
+        {
+          "id": "single-slit-diffraction",
+          "title": "Diffraction at a Single Slit"
+        },
+        {
+          "id": "polarisation",
+          "title": "Polarisation and Malus's Law"
+        }
+      ]
+    },
+    {
+      "id": "ch11-dual-nature",
+      "number": 11,
+      "title": "Dual Nature of Radiation and Matter",
+      "topics": [
+        {
+          "id": "photoelectric-effect",
+          "title": "The Photoelectric Effect and Its Experimental Study"
+        },
+        {
+          "id": "einstein-photoelectric-equation",
+          "title": "Einstein's Photoelectric Equation and the Photon Picture"
+        },
+        {
+          "id": "de-broglie-wave-nature",
+          "title": "Wave Nature of Matter and the de Broglie Wavelength"
+        }
+      ]
+    },
+    {
+      "id": "ch12-atoms",
+      "number": 12,
+      "title": "Atoms",
+      "topics": [
+        {
+          "id": "rutherford-alpha-scattering",
+          "title": "Alpha-Particle Scattering and Rutherford's Nuclear Model"
+        },
+        {
+          "id": "bohr-model-hydrogen",
+          "title": "Bohr Model of the Hydrogen Atom"
+        },
+        {
+          "id": "line-spectra-hydrogen",
+          "title": "Line Spectra of the Hydrogen Atom"
+        }
+      ]
+    },
+    {
+      "id": "ch13-nuclei",
+      "number": 13,
+      "title": "Nuclei",
+      "topics": [
+        {
+          "id": "nuclear-size-mass-defect",
+          "title": "Size of the Nucleus, Mass-Energy and Mass Defect"
+        },
+        {
+          "id": "binding-energy-curve",
+          "title": "Binding Energy per Nucleon and Nuclear Force"
+        },
+        {
+          "id": "fission-fusion",
+          "title": "Nuclear Energy: Fission and Fusion"
+        }
+      ]
+    },
+    {
+      "id": "ch14-semiconductors",
+      "number": 14,
+      "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "topics": [
+        {
+          "id": "energy-bands-semiconductors",
+          "title": "Energy Bands: Conductors, Insulators and Semiconductors"
+        },
+        {
+          "id": "intrinsic-extrinsic-semiconductors",
+          "title": "Intrinsic and Extrinsic (n-type and p-type) Semiconductors"
+        },
+        {
+          "id": "pn-junction-diode",
+          "title": "The p-n Junction and the Semiconductor Diode"
+        },
+        {
+          "id": "diode-rectifier",
+          "title": "The Junction Diode as a Rectifier"
+        }
+      ]
+    }
+  ],
+  "index": {
+    "source": "NCERT Class 12 Physics Part I, rationalised edition (ncert.nic.in leph101-leph103)",
+    "absoluteChapters": [
+      1,
+      2,
+      3
+    ],
+    "builtAt": "2026-11-20T09:00:20.291Z"
+  }
+}

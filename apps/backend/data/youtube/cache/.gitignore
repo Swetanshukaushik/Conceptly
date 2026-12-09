@@ -1,0 +1,3 @@
+# Curator caches (oEmbed checks, discovery results, Gemini judgements). Local speed-up only.
+*
+!.gitignore

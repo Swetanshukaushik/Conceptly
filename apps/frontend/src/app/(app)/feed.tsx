@@ -12,15 +12,19 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Chip } from '@/components/ui/Chip';
 import { Icon } from '@/components/ui/Icon';
-import { CognitiveTelemetryBar } from '@/components/ui/CognitiveTelemetryBar';
-import { BionicText } from '@/components/ui/BionicText';
 
 import { useAppStore } from '@/store/useAppStore';
 import { useTheme } from '@/app/providers/ThemeProvider';
 import { useHomeFeedQuery } from '@/services/api/hooks/useHomeFeedQuery';
 import { educationApi } from '@/services/api/educationApi';
+import { YouTubeCatalogScreen } from '@/components/youtube/YouTubeCatalogScreen';
 
-export default function FeedScreen() {
+export default function FeedRoute() {
+  const reelSource = useAppStore((s) => s.reelSource);
+  return reelSource === 'youtube' ? <YouTubeCatalogScreen /> : <FeedScreen />;
+}
+
+function FeedScreen() {
   const router = useRouter();
   const examType = useAppStore((s) => s.selectedExamType);
   const classId = useAppStore((s) => s.selectedClassId);
@@ -111,8 +115,6 @@ export default function FeedScreen() {
         title="Conceptly Focus"
         subtitle="Atomic clarity for everything"
       />
-
-      <CognitiveTelemetryBar />
 
       {/* Pre-Interview Speed Run Banner */}
       <Pressable
@@ -234,11 +236,14 @@ export default function FeedScreen() {
                         {reel.title}
                       </AppText>
                       {reel.keyTakeaway && (
-                        <BionicText
-                          text={reel.keyTakeaway}
+                        <AppText
+                          variant="caption"
+                          tone="secondary"
                           numberOfLines={2}
                           style={{ fontSize: 12, lineHeight: 17, marginTop: 5 }}
-                        />
+                        >
+                          {reel.keyTakeaway}
+                        </AppText>
                       )}
                     </View>
                     <View
@@ -311,11 +316,14 @@ export default function FeedScreen() {
                         {item.title}
                       </AppText>
                       {(item as any).cheatSheetSummary?.[0] && (
-                        <BionicText
-                          text={(item as any).cheatSheetSummary[0]}
+                        <AppText
+                          variant="caption"
+                          tone="secondary"
                           numberOfLines={2}
                           style={{ fontSize: 12, lineHeight: 17, marginTop: 6 }}
-                        />
+                        >
+                          {(item as any).cheatSheetSummary[0]}
+                        </AppText>
                       )}
                     </View>
                     <View
@@ -382,11 +390,14 @@ export default function FeedScreen() {
                         {item.title}
                       </AppText>
                       {(item as any).cheatSheetSummary?.[0] && (
-                        <BionicText
-                          text={(item as any).cheatSheetSummary[0]}
+                        <AppText
+                          variant="caption"
+                          tone="secondary"
                           numberOfLines={2}
                           style={{ fontSize: 12, lineHeight: 17, marginTop: 6 }}
-                        />
+                        >
+                          {(item as any).cheatSheetSummary[0]}
+                        </AppText>
                       )}
                     </View>
                     <View
@@ -450,11 +461,14 @@ export default function FeedScreen() {
                         {item.title}
                       </AppText>
                       {(item as any).cheatSheetSummary?.[0] && (
-                        <BionicText
-                          text={(item as any).cheatSheetSummary[0]}
+                        <AppText
+                          variant="caption"
+                          tone="secondary"
                           numberOfLines={2}
                           style={{ fontSize: 12, lineHeight: 17, marginTop: 6 }}
-                        />
+                        >
+                          {(item as any).cheatSheetSummary[0]}
+                        </AppText>
                       )}
                     </View>
                     <View

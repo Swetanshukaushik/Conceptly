@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { View, ScrollView, FlatList, Pressable, Platform } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Pressable, Platform } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 
 import { ScreenContainer } from '@/components/ui/ScreenContainer';
@@ -9,8 +9,6 @@ import { Loader } from '@/components/ui/Loader';
 import { AppButton } from '@/components/ui/AppButton';
 import { AppCard } from '@/components/ui/AppCard';
 import { Icon } from '@/components/ui/Icon';
-import { CognitiveTelemetryBar } from '@/components/ui/CognitiveTelemetryBar';
-import { BionicText } from '@/components/ui/BionicText';
 
 import { useQuizByTopicQuery } from '@/services/api/hooks/useQuizByTopicQuery';
 import { educationApi } from '@/services/api/educationApi';
@@ -20,36 +18,12 @@ import { useTheme } from '@/app/providers/ThemeProvider';
 import { useAppStore } from '@/store/useAppStore';
 import type { QuizSubmissionResultDto } from '@/services/api/types';
 
-const QUESTION_TIME_LIMIT_SEC = 45;
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
-
-function getMarkingScheme(examType: string | null) {
-  if (examType === 'UPSC') {
-    return {
-      label: 'UPSC GS Scheme (+2.0 / -0.66)',
-      correctPts: 2.0,
-      wrongPenalty: 0.66,
-    };
-  }
-  if (examType === 'IIT_JEE' || examType === 'NEET') {
-    return {
-      label: `${examType === 'IIT_JEE' ? 'JEE' : 'NEET'} Scheme (+4.0 / -1.0)`,
-      correctPts: 4.0,
-      wrongPenalty: 1.0,
-    };
-  }
-  return {
-    label: 'High-Stakes Scheme (+4.0 / -1.0)',
-    correctPts: 4.0,
-    wrongPenalty: 1.0,
-  };
-}
 
 export default function QuizScreen() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { colors } = useTheme();
-  const selectedExamType = useAppStore((s) => s.selectedExamType);
   const updateUserProgress = useAppStore((s) => s.updateUserProgress);
   const { id: topicId } = useLocalSearchParams<{ id: string }>();
 
@@ -59,13 +33,6 @@ export default function QuizScreen() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionResult, setSubmissionResult] = useState<QuizSubmissionResultDto | null>(null);
 
-  // High-Stakes Exam Mode state
-  const [examMode, setExamMode] = useState<boolean>(true);
-  const [timeLeftSec, setTimeLeftSec] = useState<number>(QUESTION_TIME_LIMIT_SEC);
-  const [totalElapsedSec, setTotalElapsedSec] = useState<number>(0);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const markingScheme = getMarkingScheme(selectedExamType);
   const { data: quiz, isLoading } = useQuizByTopicQuery(topicId || '');
 
   useEffect(() => {
@@ -76,37 +43,6 @@ export default function QuizScreen() {
       });
     }
   }, [topicId, quiz]);
-
-  // Reset per-question timer when question changes
-  useEffect(() => {
-    setTimeLeftSec(QUESTION_TIME_LIMIT_SEC);
-  }, [currentQuestionIndex, examMode]);
-
-  // Countdown timer in Exam Mode
-  useEffect(() => {
-    if (isSubmitted || isLoading || !quiz || !examMode) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      return;
-    }
-
-    timerRef.current = setInterval(() => {
-      setTotalElapsedSec((prev) => prev + 1);
-      setTimeLeftSec((prev) => {
-        if (prev <= 1) {
-          const totalQ = quiz.questions.length;
-          if (currentQuestionIndex < totalQ - 1) {
-            setCurrentQuestionIndex((idx) => Math.min(totalQ - 1, idx + 1));
-          }
-          return QUESTION_TIME_LIMIT_SEC;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isSubmitted, isLoading, quiz, examMode, currentQuestionIndex]);
 
   // Web keyboard shortcuts (1-4 or A-D to select option)
   useEffect(() => {
@@ -183,18 +119,10 @@ export default function QuizScreen() {
 
   const handleAnswerSelect = (optionId: string) => {
     if (!isSubmitted) {
-      setSelectedAnswers((prev) => {
-        // Clicking the same option again deselects it (useful in Negative Marking mode)
-        if (prev[currentQuestion.id] === optionId) {
-          const copy = { ...prev };
-          delete copy[currentQuestion.id];
-          return copy;
-        }
-        return {
-          ...prev,
-          [currentQuestion.id]: optionId,
-        };
-      });
+      setSelectedAnswers((prev) => ({
+        ...prev,
+        [currentQuestion.id]: optionId,
+      }));
     }
   };
 
@@ -231,7 +159,6 @@ export default function QuizScreen() {
         score: result.scorePercent,
         totalQuestions: result.totalQuestions,
         correctAnswers: result.correctCount,
-        examMode,
       });
     } catch (err) {
       console.error('Quiz submission error:', err);
@@ -240,6 +167,8 @@ export default function QuizScreen() {
       setIsSubmitting(false);
     }
   };
+
+  const fallback = topicId ? `/topic/${topicId}` : '/feed';
 
   if (isSubmitted) {
     const totalQ = quiz.questions.length;
@@ -262,25 +191,14 @@ export default function QuizScreen() {
     });
 
     const accuracyPercent = Math.round((correctCount / Math.max(totalQ, 1)) * 100);
-    const maxMarks = Number((totalQ * markingScheme.correctPts).toFixed(2));
-    const netMarks = Number(
-      (
-        correctCount * markingScheme.correctPts -
-        (examMode ? wrongCount * markingScheme.wrongPenalty : 0)
-      ).toFixed(2)
-    );
-    const avgSecPerQ = Math.max(1, Math.round(totalElapsedSec / Math.max(totalQ, 1)));
-
-    const fallback = topicId ? `/topic/${topicId}` : '/feed';
 
     return (
       <ScreenContainer scroll>
         <AppHeader
-          title="Synaptic Assessment Report"
+          title="Quiz Results"
           fallbackRoute={fallback}
           onBack={() => router.back()}
         />
-        <CognitiveTelemetryBar />
         <View className="py-2">
           <AppCard
             tone="default"
@@ -294,7 +212,7 @@ export default function QuizScreen() {
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
               <View>
                 <AppText variant="micro" tone="primary" style={{ fontWeight: '800', letterSpacing: 0.6 }}>
-                  {examMode ? markingScheme.label.toUpperCase() : 'STANDARD PRACTICE SCORE'}
+                  OVERALL SCORE
                 </AppText>
                 <AppText variant="hero" tone="primary" style={{ marginTop: 4 }}>
                   {accuracyPercent}%
@@ -306,30 +224,27 @@ export default function QuizScreen() {
 
               <View
                 style={{
-                  alignItems: 'flex-end',
+                  alignItems: 'center',
                   backgroundColor: colors.surfaceSubtle,
-                  paddingHorizontal: 14,
-                  paddingVertical: 10,
+                  paddingHorizontal: 16,
+                  paddingVertical: 12,
                   borderRadius: 14,
                   borderWidth: 1,
                   borderColor: colors.border,
                 }}
               >
                 <AppText variant="micro" tone="muted" style={{ fontWeight: '700' }}>
-                  NET EXAM MARKS
+                  CORRECT
                 </AppText>
                 <AppText
                   variant="h2"
                   style={{
                     fontWeight: '800',
-                    color: netMarks >= maxMarks * 0.6 ? colors.successText : colors.warningText,
+                    color: accuracyPercent >= 70 ? colors.successText : colors.warningText,
                     marginTop: 2,
                   }}
                 >
-                  {netMarks} / {maxMarks}
-                </AppText>
-                <AppText variant="micro" style={{ color: colors.telemetryMono, marginTop: 2 }}>
-                  AVG PACE: {avgSecPerQ}s / Q
+                  {correctCount} / {totalQ}
                 </AppText>
               </View>
             </View>
@@ -338,19 +253,19 @@ export default function QuizScreen() {
           {accuracyPercent >= 70 ? (
             <AppCard tone="successSoft" style={{ marginBottom: 20, padding: 14 }}>
               <AppText variant="bodyMedium" tone="success" style={{ fontWeight: '700', textAlign: 'center' }}>
-                Synaptic Checkpoint Verified! High retention confirmed. 🎉
+                Great job! You passed the quiz. 🎉
               </AppText>
             </AppCard>
           ) : (
             <AppCard tone="warningSoft" style={{ marginBottom: 20, padding: 14 }}>
               <AppText variant="bodyMedium" tone="warning" style={{ fontWeight: '700', textAlign: 'center' }}>
-                Review the conceptual takeaways below and re-run the 45s reels to eliminate traps.
+                Review the explanations below and watch the reels to reinforce key concepts.
               </AppText>
             </AppCard>
           )}
 
           <AppText variant="h3" style={{ marginBottom: 12, fontWeight: '700' }}>
-            Detailed Answer Diagnostics
+            Answer Review
           </AppText>
 
           {quiz.questions.map((question, index) => {
@@ -395,22 +310,18 @@ export default function QuizScreen() {
                           : colors.dangerText,
                       }}
                     >
-                      {isSkipped
-                        ? '0.0 PTS (SKIPPED)'
-                        : isCorrect
-                        ? `+${markingScheme.correctPts} PTS`
-                        : examMode
-                        ? `-${markingScheme.wrongPenalty} PTS (PENALTY)`
-                        : '0.0 PTS'}
+                      {isSkipped ? 'SKIPPED' : isCorrect ? 'CORRECT' : 'INCORRECT'}
                     </AppText>
                   </View>
                 </View>
 
-                <View style={{ marginTop: 6 }}>
-                  <BionicText
-                    text={question.text}
-                    style={{ fontSize: 15, lineHeight: 22, color: colors.textPrimary }}
-                  />
+                <View style={{ marginTop: 8 }}>
+                  <AppText
+                    variant="bodyMedium"
+                    style={{ fontSize: 15, lineHeight: 22, color: colors.textPrimary, fontWeight: '600' }}
+                  >
+                    {question.text}
+                  </AppText>
                 </View>
 
                 {question.options.map((option, optIdx) => {
@@ -480,7 +391,7 @@ export default function QuizScreen() {
                   );
                 })}
 
-                {/* 💡 Concept Insight / Explanation */}
+                {/* Explanation */}
                 {(resultItem?.explanation || (question as any).explanation) && (
                   <View
                     style={{
@@ -493,12 +404,14 @@ export default function QuizScreen() {
                     }}
                   >
                     <AppText variant="micro" tone="primary" style={{ fontWeight: '700', marginBottom: 4 }}>
-                      💡 Conceptual Takeaway:
+                      💡 Explanation:
                     </AppText>
-                    <BionicText
-                      text={resultItem?.explanation || (question as any).explanation}
+                    <AppText
+                      variant="caption"
                       style={{ fontSize: 13, lineHeight: 19, color: colors.textSecondary }}
-                    />
+                    >
+                      {resultItem?.explanation || (question as any).explanation}
+                    </AppText>
                   </View>
                 )}
               </AppCard>
@@ -515,8 +428,6 @@ export default function QuizScreen() {
                   setCurrentQuestionIndex(0);
                   setIsSubmitted(false);
                   setSubmissionResult(null);
-                  setTotalElapsedSec(0);
-                  setTimeLeftSec(QUESTION_TIME_LIMIT_SEC);
                 }}
               />
             </View>
@@ -539,9 +450,6 @@ export default function QuizScreen() {
     );
   }
 
-  const isLowTime = examMode && timeLeftSec <= 10;
-  const fallback = topicId ? `/topic/${topicId}` : '/feed';
-
   return (
     <ScreenContainer scroll>
       <AppHeader
@@ -550,79 +458,19 @@ export default function QuizScreen() {
         onBack={() => router.back()}
       />
 
-      <CognitiveTelemetryBar />
-
       <View className="py-2">
-        {/* High-Stakes Exam Mode Control & Timer HUD */}
-        <AppCard tone="muted" style={{ marginBottom: 14, padding: 12 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-            <Pressable
-              onPress={() => setExamMode((prev) => !prev)}
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 6,
-                paddingHorizontal: 10,
-                paddingVertical: 5,
-                borderRadius: 999,
-                borderWidth: 1,
-                backgroundColor: examMode ? colors.warningSoft : colors.surfaceSubtle,
-                borderColor: examMode ? colors.warning : colors.border,
-              }}
-            >
-              <Icon
-                name="flash"
-                size={12}
-                color={examMode ? colors.warningText : colors.textMuted}
-              />
-              <AppText
-                variant="micro"
-                style={{
-                  fontWeight: '800',
-                  color: examMode ? colors.warningText : colors.textSecondary,
-                }}
-              >
-                {examMode ? `HIGH-STAKES: ${markingScheme.label}` : 'STANDARD PRACTICE (UNTIMED)'}
-              </AppText>
-            </Pressable>
-
-            {examMode ? (
-              <View
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 6,
-                  paddingHorizontal: 10,
-                  paddingVertical: 4,
-                  borderRadius: 999,
-                  backgroundColor: isLowTime ? colors.dangerSoft : colors.surface,
-                  borderWidth: 1,
-                  borderColor: isLowTime ? colors.danger : colors.border,
-                }}
-              >
-                <Icon
-                  name="time-outline"
-                  size={13}
-                  color={isLowTime ? colors.dangerText : colors.telemetryMono}
-                />
-                <AppText
-                  variant="micro"
-                  style={{
-                    fontWeight: '800',
-                    color: isLowTime ? colors.dangerText : colors.telemetryMono,
-                  }}
-                >
-                  00:{String(timeLeftSec).padStart(2, '0')}s
-                </AppText>
-              </View>
-            ) : (
-              <AppText variant="micro" tone="muted">
-                {answeredQuestions}/{totalQuestions} answered
-              </AppText>
-            )}
+        {/* Progress Card */}
+        <AppCard tone="muted" style={{ marginBottom: 14, padding: 14 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <AppText variant="caption" tone="secondary" style={{ fontWeight: '600' }}>
+              Question {currentQuestionIndex + 1} of {totalQuestions}
+            </AppText>
+            <AppText variant="micro" tone="muted">
+              {answeredQuestions} of {totalQuestions} answered
+            </AppText>
           </View>
 
-          {/* Dual Progress Bar: Question Progress + Time Remaining */}
+          {/* Progress Bar */}
           <View
             style={{
               marginTop: 10,
@@ -654,21 +502,18 @@ export default function QuizScreen() {
             borderColor: colors.borderSpecular,
           }}
         >
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+          <View style={{ marginBottom: 12 }}>
             <AppText variant="micro" tone="primary" style={{ fontWeight: '800', letterSpacing: 0.6 }}>
-              QUESTION {currentQuestionIndex + 1} OF {totalQuestions}
+              QUESTION {currentQuestionIndex + 1}
             </AppText>
-            {examMode && (
-              <AppText variant="micro" tone="muted">
-                +{markingScheme.correctPts} Correct • -{markingScheme.wrongPenalty} Wrong • 0 Skip
-              </AppText>
-            )}
           </View>
 
-          <BionicText
-            text={currentQuestion.text}
-            style={{ fontSize: 18, lineHeight: 26, color: colors.textPrimary }}
-          />
+          <AppText
+            variant="h3"
+            style={{ fontSize: 17, lineHeight: 25, color: colors.textPrimary, fontWeight: '600' }}
+          >
+            {currentQuestion.text}
+          </AppText>
 
           <View className="mt-5 gap-3">
             {currentQuestion.options.map((option, optIdx) => {
@@ -712,14 +557,16 @@ export default function QuizScreen() {
                     </AppText>
                   </View>
                   <View style={{ flex: 1 }}>
-                    <BionicText
-                      text={option.text}
+                    <AppText
+                      variant="bodyMedium"
                       style={{
                         fontSize: 14,
                         lineHeight: 20,
                         color: isSelected ? colors.primaryText : colors.textPrimary,
                       }}
-                    />
+                    >
+                      {option.text}
+                    </AppText>
                   </View>
                 </Pressable>
               );
@@ -740,14 +587,14 @@ export default function QuizScreen() {
           <View className="flex-1">
             {currentQuestionIndex === totalQuestions - 1 ? (
               <AppButton
-                label={isSubmitting ? 'Evaluating...' : 'Submit Assessment'}
+                label={isSubmitting ? 'Submitting...' : 'Submit Quiz'}
                 variant="primary"
                 onPress={handleSubmit}
                 disabled={isSubmitting}
               />
             ) : (
               <AppButton
-                label={selectedAnswers[currentQuestion.id] ? 'Next Question' : 'Skip (0 pts) →'}
+                label={selectedAnswers[currentQuestion.id] ? 'Next Question' : 'Skip →'}
                 variant={selectedAnswers[currentQuestion.id] ? 'primary' : 'secondary'}
                 onPress={handleNext}
               />

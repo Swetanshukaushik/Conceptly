@@ -22,6 +22,8 @@ export type DomainCategory =
 type OnboardingStep = 'welcome' | 'exam-type' | 'class' | 'subject' | 'chapter' | 'done';
 export type ViewMode = 'mobile' | 'desktop';
 export type ApiDataSource = 'mock' | 'live';
+/** Where reels come from: Conceptly's own reels, or curated YouTube videos (YouTube mode). */
+export type ReelSource = 'conceptly' | 'youtube';
 
 const STORAGE_KEY = 'conceptly-app-storage';
 const DEFAULTS_VERSION = 2;
@@ -82,13 +84,12 @@ function savePersistedState(state: AppState) {
     defaultsVersion: DEFAULTS_VERSION,
     viewMode: state.viewMode,
     apiDataSource: state.apiDataSource,
+    reelSource: state.reelSource,
     authToken: state.authToken,
     userEmail: state.userEmail,
     userName: state.userName,
     captionsEnabled: state.captionsEnabled,
-    bionicReading: state.bionicReading,
     flashcardSRS: state.flashcardSRS,
-    exploreLayoutMode: state.exploreLayoutMode,
     onlyTopicsWithReels: state.onlyTopicsWithReels,
     likedReels: state.likedReels,
   };
@@ -157,12 +158,8 @@ export type AppState = {
   captionsEnabled: boolean;
   toggleCaptions: () => void;
   setCaptionsEnabled: (enabled: boolean) => void;
-  bionicReading: boolean;
-  toggleBionicReading: () => void;
   commandPaletteOpen: boolean;
   setCommandPaletteOpen: (open: boolean) => void;
-  exploreLayoutMode: 'grid' | 'constellation';
-  setExploreLayoutMode: (mode: 'grid' | 'constellation') => void;
   onlyTopicsWithReels: boolean;
   setOnlyTopicsWithReels: (enabled: boolean) => void;
   toggleOnlyTopicsWithReels: () => void;
@@ -171,6 +168,8 @@ export type AppState = {
   flashcardSRS: Record<string, FlashcardSRSRecord>;
   rateFlashcard: (cardId: string, grade: FlashcardGrade) => void;
   apiDataSource: ApiDataSource;
+  reelSource: ReelSource;
+  setReelSource: (source: ReelSource) => void;
   authToken: string | null;
   userEmail: string | null;
   userName: string | null;
@@ -251,25 +250,8 @@ export const useAppStore = create<AppState>((set) => ({
       savePersistedState(useAppStore.getState());
     }, 0);
   },
-  bionicReading: (initialPersisted as any).bionicReading ?? false,
-  toggleBionicReading: () => {
-    set((state) => {
-      const next = !state.bionicReading;
-      setTimeout(() => {
-        savePersistedState(useAppStore.getState());
-      }, 0);
-      return { bionicReading: next };
-    });
-  },
   commandPaletteOpen: false,
   setCommandPaletteOpen: (open: boolean) => set({ commandPaletteOpen: open }),
-  exploreLayoutMode: (initialPersisted as any).exploreLayoutMode ?? 'grid',
-  setExploreLayoutMode: (mode: 'grid' | 'constellation') => {
-    set({ exploreLayoutMode: mode });
-    setTimeout(() => {
-      savePersistedState(useAppStore.getState());
-    }, 0);
-  },
   onlyTopicsWithReels: Boolean((initialPersisted as any).onlyTopicsWithReels ?? true),
   setOnlyTopicsWithReels: (enabled: boolean) => {
     set((state) => {
@@ -360,6 +342,13 @@ export const useAppStore = create<AppState>((set) => ({
   apiDataSource:
     initialPersisted.apiDataSource ??
     ((process.env.EXPO_PUBLIC_DATA_SOURCE as any) || 'mock'),
+  reelSource: (initialPersisted as any).reelSource === 'youtube' ? 'youtube' : 'conceptly',
+  setReelSource: (source) => {
+    set({ reelSource: source });
+    setTimeout(() => {
+      savePersistedState(useAppStore.getState());
+    }, 0);
+  },
   authToken: initialPersisted.authToken ?? null,
   userEmail: initialPersisted.userEmail ?? null,
   userName: initialPersisted.userName ?? null,

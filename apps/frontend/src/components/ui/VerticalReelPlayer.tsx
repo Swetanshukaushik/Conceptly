@@ -15,12 +15,9 @@ import { Video, AVPlaybackStatus, ResizeMode } from 'expo-av';
 import { Icon } from './Icon';
 import { ViewportToggle } from './ViewportToggle';
 import { ThemeToggle } from './ThemeToggle';
-import { InteractiveSchematic } from './InteractiveSchematic';
-import { BionicText, BionicToggle } from './BionicText';
 import {
   ReelTimelineScrubber,
   ReelMicroCheckOverlay,
-  ReelPitchTeleprompter,
   ReelGestureBadge,
 } from './ReelEngagementOverlays';
 import { educationApi } from '@/services/api/educationApi';
@@ -171,7 +168,6 @@ function ReelCheatSheetModal({
                 </Text>
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <BionicToggle compact={true} />
                 <ThemeToggle compact={true} />
                 <Pressable onPress={onClose} style={styles.modalCloseButton}>
                   <Icon name="close" size={18} color={colors.textSecondary} />
@@ -184,33 +180,10 @@ function ReelCheatSheetModal({
             {/* Key Takeaway Banner */}
             <View style={styles.modalTakeawayBanner}>
               <Text style={styles.modalTakeawayHeader}>🎯 CORE INTERVIEW TAKEAWAY</Text>
-              <BionicText
-                text={reel.keyTakeaway ?? 'Master this mental model to confidently explain trade-offs during interviews.'}
-                style={styles.modalTakeawayBody}
-              />
+              <Text style={styles.modalTakeawayBody}>
+                {reel.keyTakeaway ?? 'Master this mental model to confidently explain trade-offs during interviews.'}
+              </Text>
             </View>
-
-            {/* 🎤 30-Second Verbatim Pitch */}
-            {reel.interviewPitch && (
-              <View style={styles.modalPitchBanner}>
-                <View style={styles.pitchHeaderRow}>
-                  <Icon name="mic" size={15} color={colors.accentText} />
-                  <Text style={styles.pitchHeaderText}>30-SECOND INTERVIEW PITCH</Text>
-                </View>
-                <Text style={styles.pitchSubheader}>Say this directly when asked by the interviewer:</Text>
-                <BionicText
-                  text={`"${reel.interviewPitch}"`}
-                  style={styles.pitchBody}
-                />
-              </View>
-            )}
-
-            {/* 📐 2040 Interactive System Schematic & Architecture Simulator */}
-            <InteractiveSchematic
-              title={reel.title}
-              topicId={reel.topicId}
-              asciiDiagram={reel.architectureDiagram}
-            />
 
             {/* ⚠️ Interview Red Flags & Mistakes to Avoid */}
             {reel.pitfalls && reel.pitfalls.length > 0 && (
@@ -223,7 +196,7 @@ function ReelCheatSheetModal({
                   {reel.pitfalls.map((pitfall, pIdx) => (
                     <View key={pIdx} style={styles.pitfallRow}>
                       <Text style={styles.pitfallCross}>✗</Text>
-                      <BionicText text={pitfall} style={styles.pitfallText} />
+                      <Text style={styles.pitfallText}>{pitfall}</Text>
                     </View>
                   ))}
                 </View>
@@ -243,7 +216,7 @@ function ReelCheatSheetModal({
               ).map((note, idx) => (
                 <View key={idx} style={styles.bulletRow}>
                   <Text style={styles.bulletDot}>•</Text>
-                  <BionicText text={note} style={styles.bulletText} />
+                  <Text style={styles.bulletText}>{note}</Text>
                 </View>
               ))}
             </View>
@@ -308,7 +281,6 @@ function MobileVerticalReelPlayer({
   const [isSaved, setIsSaved] = useState<boolean>(false);
   const [showNotesDrawer, setShowNotesDrawer] = useState<boolean>(false);
   const [showMicroCheck, setShowMicroCheck] = useState<boolean>(false);
-  const [showPitchMode, setShowPitchMode] = useState<boolean>(false);
   const [focusHud, setFocusHud] = useState<boolean>(false);
   const [autoAdvance, setAutoAdvance] = useState<boolean>(false);
   const [isTurboHold, setIsTurboHold] = useState<boolean>(false);
@@ -802,13 +774,6 @@ function MobileVerticalReelPlayer({
             onCorrect={() => triggerToast('🎉 +15 Synaptic XP Earned!')}
           />
 
-          {/* 🎤 30s Verbatim Interview Pitch Teleprompter */}
-          <ReelPitchTeleprompter
-            reel={reel}
-            visible={showPitchMode}
-            onClose={() => setShowPitchMode(false)}
-          />
-
           {/* 👉 Right Side Action Controls (Hidden when Focus HUD is active) */}
           {!focusHud && (
             <View style={styles.mobileRightActions}>
@@ -858,10 +823,7 @@ function MobileVerticalReelPlayer({
 
               {/* ⚡ 10s Active Recall Micro-Check Button */}
               <Pressable
-                onPress={() => {
-                  setShowPitchMode(false);
-                  setShowMicroCheck((prev) => !prev);
-                }}
+                onPress={() => setShowMicroCheck((prev) => !prev)}
                 style={[
                   styles.actionCircleButton,
                   showMicroCheck && styles.actionCircleButtonActive,
@@ -873,25 +835,6 @@ function MobileVerticalReelPlayer({
                   color={showMicroCheck ? colors.primaryText : colors.warning}
                 />
                 <Text style={styles.actionLabel}>Check</Text>
-              </Pressable>
-
-              {/* 🎤 30s Pitch Teleprompter Button */}
-              <Pressable
-                onPress={() => {
-                  setShowMicroCheck(false);
-                  setShowPitchMode((prev) => !prev);
-                }}
-                style={[
-                  styles.actionCircleButton,
-                  showPitchMode && styles.actionCircleButtonActive,
-                ]}
-              >
-                <Icon
-                  name="mic"
-                  size={18}
-                  color={showPitchMode ? colors.primaryText : colors.accentTealText}
-                />
-                <Text style={styles.actionLabel}>Pitch</Text>
               </Pressable>
 
               {/* Bookmark Button */}
@@ -1073,7 +1016,6 @@ function DesktopStudioPlayer({
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [isSaved, setIsSaved] = useState<boolean>(false);
   const [showMicroCheck, setShowMicroCheck] = useState<boolean>(false);
-  const [showPitchMode, setShowPitchMode] = useState<boolean>(false);
   const [focusHud, setFocusHud] = useState<boolean>(false);
   const [autoAdvance, setAutoAdvance] = useState<boolean>(false);
   const [isTurboHold, setIsTurboHold] = useState<boolean>(false);
@@ -1485,13 +1427,6 @@ function DesktopStudioPlayer({
               onCorrect={() => triggerToast('🎉 +15 Synaptic XP Earned!')}
             />
 
-            {/* 🎤 30s Verbatim Interview Pitch Teleprompter */}
-            <ReelPitchTeleprompter
-              reel={reel}
-              visible={showPitchMode}
-              onClose={() => setShowPitchMode(false)}
-            />
-
             {/* Checkpoint Track Overlay inside Video */}
             <View style={[styles.trackContainer, { top: 16 }]}>
               <View style={styles.checkpointTrackRow}>
@@ -1539,7 +1474,7 @@ function DesktopStudioPlayer({
 
             {/* Right Side Actions (Hidden when Focus HUD is active) */}
             {!focusHud && (
-              <View style={[styles.rightActionsContainer, { bottom: 118 }]}>
+              <View style={[styles.rightActionsContainer, { bottom: 130 }]}>
                 <Pressable onPress={cycleSpeed} style={styles.actionCircleButton}>
                   <Text style={styles.speedText}>{isTurboHold ? '2.0x' : `${playbackSpeed}x`}</Text>
                   <Text style={styles.actionLabel}>Speed</Text>
@@ -1575,10 +1510,7 @@ function DesktopStudioPlayer({
 
                 {/* ⚡ 10s Active Recall Micro-Check Button */}
                 <Pressable
-                  onPress={() => {
-                    setShowPitchMode(false);
-                    setShowMicroCheck((prev) => !prev);
-                  }}
+                  onPress={() => setShowMicroCheck((prev) => !prev)}
                   style={[
                     styles.actionCircleButton,
                     showMicroCheck && styles.actionCircleButtonActive,
@@ -1590,25 +1522,6 @@ function DesktopStudioPlayer({
                     color={showMicroCheck ? colors.primaryText : colors.warning}
                   />
                   <Text style={styles.actionLabel}>Check</Text>
-                </Pressable>
-
-                {/* 🎤 30s Pitch Teleprompter Button */}
-                <Pressable
-                  onPress={() => {
-                    setShowMicroCheck(false);
-                    setShowPitchMode((prev) => !prev);
-                  }}
-                  style={[
-                    styles.actionCircleButton,
-                    showPitchMode && styles.actionCircleButtonActive,
-                  ]}
-                >
-                  <Icon
-                    name="mic"
-                    size={19}
-                    color={showPitchMode ? colors.primaryText : colors.accentTealText}
-                  />
-                  <Text style={styles.actionLabel}>Pitch</Text>
                 </Pressable>
 
                 <Pressable onPress={toggleMute} style={styles.actionCircleButton}>
@@ -1729,31 +1642,22 @@ function DesktopStudioPlayer({
         {/* Right Column: Pinned Revision Studio Panel */}
         <View style={styles.desktopStudioPanel}>
           <View style={[styles.studioPanelHeader, { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }]}>
-            <View style={{ flex: 1, marginRight: 12 }}>
-              <Text style={styles.studioPanelTitle}>⚡ 2040 Interactive Revision Studio</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.studioPanelTitle}>Revision Notes</Text>
               <Text style={styles.studioPanelSubtitle} numberOfLines={1}>{reel.title}</Text>
             </View>
-            <BionicToggle />
           </View>
 
           <ScrollView showsVerticalScrollIndicator={false} style={styles.studioScroll}>
             {/* Core Interview Takeaway */}
             <View style={styles.modalTakeawayBanner}>
               <Text style={styles.modalTakeawayHeader}>🎯 CORE INTERVIEW TAKEAWAY</Text>
-              <BionicText
-                text={reel.keyTakeaway ?? 'Master this mental model to confidently explain trade-offs during interviews.'}
-                style={styles.modalTakeawayBody}
-              />
+              <Text style={styles.modalTakeawayBody}>
+                {reel.keyTakeaway ?? 'Master this mental model to confidently explain trade-offs during interviews.'}
+              </Text>
             </View>
 
-            {/* 📐 2040 Interactive Live System Schematic Simulator */}
-            <InteractiveSchematic
-              title={reel.title}
-              topicId={reel.topicId}
-              asciiDiagram={reel.architectureDiagram}
-            />
-
-            {/* ⏱️ Scrubbable Time-Synced Neural Transcript Matrix */}
+            {/* Time-Synced Transcript */}
             <View
               style={{
                 backgroundColor: colors.surfaceSubtle,
@@ -1769,7 +1673,7 @@ function DesktopStudioPlayer({
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                   <Icon name="pulse" size={14} color={colors.telemetryMono} />
                   <Text style={[styles.diagramHeaderText, { color: colors.textPrimary }]}>
-                    TIME-SYNCED INTERACTIVE TRANSCRIPT (CLICK TO SEEK)
+                    TIME-SYNCED TRANSCRIPT
                   </Text>
                 </View>
                 <Text style={{ fontSize: 10, fontWeight: '800', color: colors.telemetryMono }}>
@@ -1817,35 +1721,21 @@ function DesktopStudioPlayer({
                         </Text>
                       </View>
                       <View style={{ flex: 1 }}>
-                        <BionicText
-                          text={seg.text}
+                        <Text
                           style={{
                             fontSize: 12,
                             lineHeight: 17,
                             color: isActiveCue ? colors.textPrimary : colors.textSecondary,
                           }}
-                        />
+                        >
+                          {seg.text}
+                        </Text>
                       </View>
                     </Pressable>
                   );
                 })}
               </View>
             </View>
-
-            {/* 30-Sec Pitch */}
-            {reel.interviewPitch && (
-              <View style={styles.modalPitchBanner}>
-                <View style={styles.pitchHeaderRow}>
-                  <Icon name="mic" size={15} color={colors.accentText} />
-                  <Text style={styles.pitchHeaderText}>30-SECOND INTERVIEW PITCH</Text>
-                </View>
-                <Text style={styles.pitchSubheader}>Say this directly when asked by the interviewer:</Text>
-                <BionicText
-                  text={`"${reel.interviewPitch}"`}
-                  style={styles.pitchBody}
-                />
-              </View>
-            )}
 
             {/* Pitfalls */}
             {reel.pitfalls && reel.pitfalls.length > 0 && (
@@ -1858,7 +1748,7 @@ function DesktopStudioPlayer({
                   {reel.pitfalls.map((pitfall, pIdx) => (
                     <View key={pIdx} style={styles.pitfallRow}>
                       <Text style={styles.pitfallCross}>✗</Text>
-                      <BionicText text={pitfall} style={styles.pitfallText} />
+                      <Text style={styles.pitfallText}>{pitfall}</Text>
                     </View>
                   ))}
                 </View>
@@ -1871,7 +1761,7 @@ function DesktopStudioPlayer({
               {(reel.summaryNotes || []).map((note, idx) => (
                 <View key={idx} style={styles.bulletRow}>
                   <Text style={styles.bulletDot}>•</Text>
-                  <BionicText text={note} style={styles.bulletText} />
+                  <Text style={styles.bulletText}>{note}</Text>
                 </View>
               ))}
             </View>
@@ -2039,13 +1929,19 @@ function getReelStyles(colors: ThemeColors, isDark: boolean) {
       position: 'absolute',
       left: 0,
       right: 0,
-      bottom: 46,
+      bottom: 42,
       paddingHorizontal: 14,
-      paddingBottom: 10,
-      paddingTop: 12,
-      backgroundColor: isDark ? 'rgba(11, 15, 25, 0.92)' : 'rgba(255, 255, 255, 0.95)',
-      borderTopWidth: 1,
-      borderTopColor: colors.border,
+      paddingBottom: 8,
+      paddingTop: 28,
+      backgroundColor: isDark ? 'rgba(11, 15, 25, 0.82)' : 'rgba(255, 255, 255, 0.88)',
+      ...(Platform.OS === 'web'
+        ? ({
+            backgroundImage: isDark
+              ? 'linear-gradient(to top, rgba(11, 15, 25, 0.94) 0%, rgba(11, 15, 25, 0.70) 65%, transparent 100%)'
+              : 'linear-gradient(to top, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.70) 65%, transparent 100%)',
+          } as any)
+        : {}),
+      borderTopWidth: 0,
       zIndex: 20,
     },
     mobilePagerBar: {
@@ -2056,10 +1952,10 @@ function getReelStyles(colors: ThemeColors, isDark: boolean) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      backgroundColor: isDark ? 'rgba(11, 15, 25, 0.94)' : 'rgba(255, 255, 255, 0.96)',
+      backgroundColor: isDark ? 'rgba(11, 15, 25, 0.86)' : 'rgba(255, 255, 255, 0.90)',
       paddingHorizontal: 10,
-      paddingVertical: 6,
-      borderRadius: 16,
+      paddingVertical: 5,
+      borderRadius: 14,
       borderWidth: 1,
       borderColor: colors.border,
       zIndex: 30,
@@ -2197,7 +2093,7 @@ function getReelStyles(colors: ThemeColors, isDark: boolean) {
       alignItems: 'center',
     },
     desktopPlayerCard: {
-      width: 400,
+      width: 360,
       height: 640,
       borderRadius: 24,
       overflow: 'hidden',
@@ -2212,19 +2108,19 @@ function getReelStyles(colors: ThemeColors, isDark: boolean) {
       borderTopColor: colors.borderSpecular,
     },
     desktopVideoPressable: {
-      width: 400,
+      width: 360,
       height: 640,
       position: 'relative',
     },
     desktopVideoElement: {
-      width: 400,
+      width: 360,
       height: 640,
     },
     desktopPagerRow: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      width: 400,
+      width: 360,
       marginTop: 12,
       backgroundColor: colors.surface,
       borderRadius: 16,
@@ -2325,13 +2221,13 @@ function getReelStyles(colors: ThemeColors, isDark: boolean) {
     // Shared Track & Checkpoints
     trackContainer: {
       position: 'absolute',
-      top: 16,
-      left: 16,
-      right: 16,
-      backgroundColor: isDark ? 'rgba(11, 15, 25, 0.88)' : 'rgba(255, 255, 255, 0.94)',
-      paddingHorizontal: 14,
-      paddingVertical: 8,
-      borderRadius: 16,
+      top: 14,
+      left: 14,
+      right: 14,
+      backgroundColor: isDark ? 'rgba(11, 15, 25, 0.76)' : 'rgba(255, 255, 255, 0.84)',
+      paddingHorizontal: 12,
+      paddingVertical: 7,
+      borderRadius: 14,
       borderWidth: 1,
       borderColor: colors.border,
       zIndex: 20,
@@ -2446,12 +2342,18 @@ function getReelStyles(colors: ThemeColors, isDark: boolean) {
       left: 0,
       right: 0,
       bottom: 0,
-      paddingHorizontal: 18,
-      paddingBottom: 16,
-      paddingTop: 36,
-      backgroundColor: isDark ? 'rgba(11, 15, 25, 0.92)' : 'rgba(255, 255, 255, 0.95)',
-      borderTopWidth: 1,
-      borderTopColor: colors.border,
+      paddingHorizontal: 14,
+      paddingBottom: 12,
+      paddingTop: 30,
+      backgroundColor: isDark ? 'rgba(11, 15, 25, 0.82)' : 'rgba(255, 255, 255, 0.88)',
+      ...(Platform.OS === 'web'
+        ? ({
+            backgroundImage: isDark
+              ? 'linear-gradient(to top, rgba(11, 15, 25, 0.94) 0%, rgba(11, 15, 25, 0.72) 65%, transparent 100%)'
+              : 'linear-gradient(to top, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.72) 65%, transparent 100%)',
+          } as any)
+        : {}),
+      borderTopWidth: 0,
       zIndex: 10,
     },
     chapterBadgeRow: {
@@ -2648,38 +2550,6 @@ function getReelStyles(colors: ThemeColors, isDark: boolean) {
       lineHeight: 18,
       fontWeight: '500',
     },
-    modalPitchBanner: {
-      backgroundColor: colors.accentSoft,
-      borderWidth: 1,
-      borderColor: isDark ? 'rgba(56, 189, 248, 0.35)' : 'rgba(13, 148, 136, 0.3)',
-      borderRadius: 16,
-      padding: 14,
-      marginBottom: 16,
-    },
-    pitchHeaderRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 6,
-      marginBottom: 4,
-    },
-    pitchHeaderText: {
-      color: colors.accentText,
-      fontSize: 11,
-      fontWeight: 'bold',
-      letterSpacing: 0.5,
-    },
-    pitchSubheader: {
-      color: colors.textMuted,
-      fontSize: 11,
-      marginBottom: 6,
-    },
-    pitchBody: {
-      color: colors.textPrimary,
-      fontSize: 13,
-      lineHeight: 19,
-      fontStyle: 'italic',
-      fontWeight: '500',
-    },
     modalDiagramContainer: {
       backgroundColor: colors.surfaceSubtle,
       borderRadius: 16,
@@ -2810,17 +2680,17 @@ function getReelStyles(colors: ThemeColors, isDark: boolean) {
     // Synchronized Captions & Subtitles
     captionOverlayContainer: {
       position: 'absolute',
-      bottom: 235,
-      left: 16,
-      right: 64,
+      bottom: 176,
+      left: 14,
+      right: 66,
       alignItems: 'center',
       zIndex: 26,
     },
     desktopCaptionOverlayContainer: {
       position: 'absolute',
-      bottom: 100,
+      bottom: 142,
       left: 14,
-      right: 70,
+      right: 66,
       alignItems: 'center',
       zIndex: 26,
     },
@@ -2828,10 +2698,10 @@ function getReelStyles(colors: ThemeColors, isDark: boolean) {
       backgroundColor: isDark ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.95)',
       paddingHorizontal: 12,
       paddingVertical: 6,
-      borderRadius: 10,
+      borderRadius: 12,
       borderWidth: 1,
       borderColor: colors.border,
-      maxWidth: '100%',
+      maxWidth: '85%',
       shadowColor: isDark ? '#000000' : '#0F172A',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.15,

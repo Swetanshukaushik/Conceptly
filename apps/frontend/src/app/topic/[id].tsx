@@ -10,9 +10,6 @@ import { AppCard } from '@/components/ui/AppCard';
 import { AppButton } from '@/components/ui/AppButton';
 import { Icon } from '@/components/ui/Icon';
 import { ErrorState } from '@/components/ui/ErrorState';
-import { CognitiveTelemetryBar } from '@/components/ui/CognitiveTelemetryBar';
-import { BionicText } from '@/components/ui/BionicText';
-import { InteractiveSchematic } from '@/components/ui/InteractiveSchematic';
 
 import { useTopicByIdQuery } from '@/services/api/hooks/useTopicByIdQuery';
 import { useReelsByTopicQuery } from '@/services/api/hooks/useReelsByTopicQuery';
@@ -127,8 +124,6 @@ export default function TopicDetailScreen() {
     <ScreenContainer scroll>
       <AppHeader title="Topic Revision" fallbackRoute="/explore" onBack={() => router.back()} />
 
-      <CognitiveTelemetryBar />
-
       <View className="mt-3">
         {/* Main Topic Header Card */}
         <AppCard tone="primarySoft" style={{ marginBottom: 16 }}>
@@ -148,10 +143,12 @@ export default function TopicDetailScreen() {
                   Core Mental Model
                 </AppText>
               </View>
-              <BionicText
-                text={topic.cheatSheetSummary[0]}
+              <AppText
+                variant="body"
                 style={{ fontSize: 13, lineHeight: 19 }}
-              />
+              >
+                {topic.cheatSheetSummary[0]}
+              </AppText>
             </View>
           )}
 
@@ -235,13 +232,6 @@ export default function TopicDetailScreen() {
             </Pressable>
           )}
         </AppCard>
-
-        {/* ⚡ 2040 Interactive System / Concept Topology Simulator */}
-        <InteractiveSchematic
-          title={topic.title}
-          topicId={id}
-          asciiDiagram={(topic as any).asciiDiagram}
-        />
 
         {/* 📍 Checkpoint Progress Track */}
         <AppCard tone="muted" style={{ marginBottom: 18, padding: 14 }}>
@@ -490,10 +480,12 @@ export default function TopicDetailScreen() {
 
                       <View className="my-auto py-2">
                         {isCardFlipped ? (
-                          <BionicText
-                            text={fc.backAnswer}
+                          <AppText
+                            variant="bodyMedium"
                             style={{ fontSize: 18, lineHeight: 26, color: colors.textPrimary }}
-                          />
+                          >
+                            {fc.backAnswer}
+                          </AppText>
                         ) : (
                           <AppText variant="h3" style={{ lineHeight: 24 }}>
                             {fc.frontQuestion}
@@ -503,11 +495,13 @@ export default function TopicDetailScreen() {
                         {isCardFlipped && fc.bullets && fc.bullets.length > 0 && (
                           <View className="mt-4 gap-1.5">
                             {fc.bullets.map((b, bIdx) => (
-                              <BionicText
+                              <AppText
                                 key={bIdx}
-                                text={`• ${b}`}
-                                style={{ fontSize: 13, lineHeight: 19 }}
-                              />
+                                variant="caption"
+                                style={{ fontSize: 13, lineHeight: 19, color: colors.textSecondary }}
+                              >
+                                {`• ${b}`}
+                              </AppText>
                             ))}
                           </View>
                         )}

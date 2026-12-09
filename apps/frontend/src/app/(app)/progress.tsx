@@ -11,7 +11,6 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { QuickStatsRow } from '@/components/patterns/QuickStatsRow';
 import { Icon } from '@/components/ui/Icon';
-import { CognitiveTelemetryBar } from '@/components/ui/CognitiveTelemetryBar';
 
 import { useAppStore } from '@/store/useAppStore';
 import { useTheme } from '@/app/providers/ThemeProvider';
@@ -82,8 +81,6 @@ export default function ProgressScreen() {
         fallbackRoute="/feed"
         onBack={!isDesktop ? () => router.back() : undefined}
       />
-
-      <CognitiveTelemetryBar />
 
       {/* Main Overall Progress Card */}
       <AppCard tone="primarySoft" style={{ marginTop: 12, marginBottom: 16 }}>

@@ -15,6 +15,7 @@ import { BookmarksModule } from './modules/bookmarks/bookmarks.module';
 import { FeedModule } from './modules/feed/feed.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { AuthMiddleware } from './modules/auth/auth.middleware';
+import { YoutubeModule } from './modules/youtube/youtube.module';
 
 @Module({
   imports: [
@@ -39,7 +40,8 @@ import { AuthMiddleware } from './modules/auth/auth.middleware';
     ProgressModule,
     BookmarksModule,
     FeedModule,
-    AnalyticsModule
+    AnalyticsModule,
+    YoutubeModule
   ]
 })
 export class AppModule implements NestModule {

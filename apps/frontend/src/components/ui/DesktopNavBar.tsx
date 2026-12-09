@@ -4,7 +4,6 @@ import { useRouter, usePathname } from 'expo-router';
 import { Icon } from './Icon';
 import { ViewportToggle } from './ViewportToggle';
 import { ThemeToggle } from './ThemeToggle';
-import { BionicToggle } from './BionicText';
 import { useTheme } from '@/app/providers/ThemeProvider';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -95,7 +94,7 @@ export function DesktopNavBar() {
           })}
         </View>
 
-        {/* Action Controls: Omnibar + Bionic + Theme Switcher + Viewport Switcher */}
+        {/* Action Controls: Omnibar + Theme Switcher + Viewport Switcher */}
         <View style={styles.actionsRow}>
           <Pressable
             onPress={() => setCommandPaletteOpen(true)}
@@ -130,7 +129,6 @@ export function DesktopNavBar() {
               </Text>
             </View>
           </Pressable>
-          <BionicToggle compact={true} />
           <ThemeToggle compact={false} />
           <ViewportToggle inline={true} />
         </View>

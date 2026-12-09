@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { View, Text, Pressable, StyleSheet, Platform } from 'react-native';
 import { useTheme } from '@/app/providers/ThemeProvider';
 import { Icon } from './Icon';
-import { BionicText } from './BionicText';
 import type { ReelDto } from '@/services/api/types';
 
 // -----------------------------------------------------------------------------
@@ -246,10 +245,9 @@ export function ReelMicroCheckOverlay({
                 </Text>
               </View>
               <View style={{ flex: 1 }}>
-                <BionicText
-                  text={opt.text}
-                  style={{ fontSize: 12, lineHeight: 17, color: textColor }}
-                />
+                <Text style={{ fontSize: 12, lineHeight: 17, color: textColor }}>
+                  {opt.text}
+                </Text>
               </View>
             </Pressable>
           );
@@ -287,146 +285,7 @@ export function ReelMicroCheckOverlay({
 }
 
 // -----------------------------------------------------------------------------
-// 3. "Practice Your 30s Pitch" Live Teleprompter Mode
-// -----------------------------------------------------------------------------
-export function ReelPitchTeleprompter({
-  reel,
-  visible,
-  onClose,
-}: {
-  reel: ReelDto;
-  visible: boolean;
-  onClose: () => void;
-}) {
-  const { colors, isDark } = useTheme();
-  const [secondsLeft, setSecondsLeft] = useState(30);
-  const [isRunning, setIsRunning] = useState(true);
-
-  useEffect(() => {
-    if (!visible) return;
-    setSecondsLeft(30);
-    setIsRunning(true);
-  }, [visible, reel.id]);
-
-  useEffect(() => {
-    if (!visible || !isRunning) return;
-    const timer = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          setIsRunning(false);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [visible, isRunning]);
-
-  if (!visible) return null;
-
-  const pitchText =
-    reel.interviewPitch ||
-    reel.keyTakeaway ||
-    `When designing or evaluating ${reel.title}, I first bound the core invariants, analyze worst-case failure modes, and apply the optimal trade-off pattern.`;
-
-  const pctRemaining = (secondsLeft / 30) * 100;
-
-  return (
-    <View
-      style={[
-        styles.overlayCard,
-        {
-          backgroundColor: isDark ? 'rgba(11, 15, 25, 0.96)' : 'rgba(255, 255, 255, 0.97)',
-          borderColor: colors.accentTeal,
-        },
-      ]}
-    >
-      <View style={styles.overlayHeader}>
-        <View style={styles.overlayBadgeRow}>
-          <Icon name="mic" size={14} color={colors.accentTealText} />
-          <Text style={[styles.overlayHeaderTitle, { color: colors.accentTealText }]}>
-            🎤 30s VERBATIM PITCH TELEPROMPTER
-          </Text>
-        </View>
-        <Pressable onPress={onClose} style={styles.closeMiniBtn}>
-          <Icon name="close" size={16} color={colors.textSecondary} />
-        </Pressable>
-      </View>
-
-      <Text style={{ fontSize: 11, color: colors.textMuted, marginBottom: 8 }}>
-        Speak this aloud at a confident cadence before the 30s bar completes:
-      </Text>
-
-      <View
-        style={{
-          padding: 12,
-          borderRadius: 12,
-          backgroundColor: colors.surfaceSubtle,
-          borderWidth: 1,
-          borderColor: colors.border,
-          marginBottom: 10,
-        }}
-      >
-        <BionicText
-          text={`"${pitchText}"`}
-          style={{ fontSize: 14, lineHeight: 22, color: colors.textPrimary }}
-        />
-      </View>
-
-      {/* Countdown Progress Bar */}
-      <View
-        style={{
-          height: 5,
-          borderRadius: 999,
-          backgroundColor: colors.surfaceSubtle,
-          overflow: 'hidden',
-          marginBottom: 8,
-        }}
-      >
-        <View
-          style={{
-            height: '100%',
-            width: `${pctRemaining}%`,
-            backgroundColor: secondsLeft <= 5 ? colors.warning : colors.accentTeal,
-          }}
-        />
-      </View>
-
-      <View style={styles.microFooterRow}>
-        <Text style={{ fontSize: 11, fontWeight: '800', color: colors.telemetryMono }}>
-          {secondsLeft > 0 ? `⏱️ 00:${String(secondsLeft).padStart(2, '0')}s REMAINING` : '✅ 30s PITCH COMPLETE!'}
-        </Text>
-        <View style={{ flexDirection: 'row', gap: 6 }}>
-          <Pressable
-            onPress={() => {
-              setSecondsLeft(30);
-              setIsRunning(true);
-            }}
-            style={[
-              styles.continueMiniBtn,
-              { backgroundColor: colors.surfaceSubtle, borderWidth: 1, borderColor: colors.border },
-            ]}
-          >
-            <Text style={{ fontSize: 11, fontWeight: '700', color: colors.textPrimary }}>
-              Restart 30s
-            </Text>
-          </Pressable>
-          <Pressable
-            onPress={onClose}
-            style={[styles.continueMiniBtn, { backgroundColor: colors.primary }]}
-          >
-            <Text style={{ fontSize: 11, fontWeight: '700', color: colors.textInverse }}>
-              Done
-            </Text>
-          </Pressable>
-        </View>
-      </View>
-    </View>
-  );
-}
-
-// -----------------------------------------------------------------------------
-// 4. Tactile Gesture & Turbo Hold Floating HUD Badge
+// 3. Tactile Gesture & Turbo Hold Floating HUD Badge
 // -----------------------------------------------------------------------------
 export function ReelGestureBadge({
   message,

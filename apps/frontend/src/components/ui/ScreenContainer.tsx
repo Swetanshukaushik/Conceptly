@@ -39,7 +39,7 @@ export function ScreenContainer({
 
   // Standalone study routes outside (app)/_layout.tsx that still belong to the main study experience
   const isStandaloneAppPage =
-    pathname.startsWith('/topic') || pathname.startsWith('/quiz');
+    pathname.startsWith('/topic') || pathname.startsWith('/quiz') || pathname.startsWith('/youtube');
 
   const containerBg = colors.screenBg;
   const outerBg = colors.canvasBg;
