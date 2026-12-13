@@ -5,5 +5,6 @@ import { YoutubeService } from './youtube.service';
 @Module({
   controllers: [YoutubeController],
   providers: [YoutubeService],
+  exports: [YoutubeService],
 })
 export class YoutubeModule {}

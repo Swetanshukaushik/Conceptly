@@ -1,0 +1,87 @@
+{
+ "title": "Credits",
+ "intro": "Conceptly reels are made with these freely licensed resources. Thank you to everyone who shares their work.",
+ "required": [
+  {
+   "name": "BodyParts3D",
+   "by": "The Database Center for Life Science (DBCLS)",
+   "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "used_for": "3D human anatomy: heart, lungs, brain, skeleton, digestive system, eye and more",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "changes": "Meshes were simplified, recoloured by tissue type and combined into organ and system models.",
+   "licence": "CC BY 4.0",
+   "items": 19,
+   "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Poly Haven",
+   "by": "Poly Haven artists",
+   "url": "https://polyhaven.com",
+   "used_for": "3D models of lab equipment, plants and everyday objects, photographed environments and surface textures",
+   "licence": "CC0 1.0",
+   "items": 47,
+   "attribution": null
+  },
+  {
+   "name": "Protein Data Bank",
+   "by": "wwPDB / RCSB PDB",
+   "url": "https://www.rcsb.org",
+   "used_for": "real 3D structures of DNA, proteins and molecules",
+   "licence": "CC0 1.0",
+   "items": 19,
+   "attribution": null
+  },
+  {
+   "name": "Animated animals",
+   "by": "Quaternius",
+   "url": "https://quaternius.com",
+   "used_for": "animated animal models",
+   "licence": "CC0 1.0",
+   "items": 12,
+   "attribution": null
+  },
+  {
+   "name": "NASA",
+   "by": "NASA, NASA Goddard Space Flight Center and Scientific Visualization Studio",
+   "url": "https://github.com/nasa/NASA-3D-Resources",
+   "used_for": "maps of Earth, the Moon, planets and the star map",
+   "licence": "Public domain",
+   "items": 8,
+   "attribution": null
+  }
+ ],
+ "software": [
+  {
+   "name": "three.js",
+   "licence": "MIT",
+   "url": "https://threejs.org",
+   "used_for": "3D rendering"
+  },
+  {
+   "name": "Kokoro",
+   "licence": "Apache 2.0",
+   "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+   "used_for": "narration voice"
+  },
+  {
+   "name": "KaTeX",
+   "licence": "MIT",
+   "url": "https://katex.org",
+   "used_for": "formulas"
+  },
+  {
+   "name": "FFmpeg",
+   "licence": "LGPL 2.1+",
+   "url": "https://ffmpeg.org",
+   "used_for": "video encoding"
+  },
+  {
+   "name": "Inter typeface",
+   "licence": "SIL Open Font License 1.1",
+   "url": "https://rsms.me/inter/",
+   "used_for": "on-screen text"
+  }
+ ]
+}

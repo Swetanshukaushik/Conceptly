@@ -2,6 +2,7 @@ import { runtimeConfig } from '@/constants/runtimeConfig';
 import { useAppStore } from '@/store/useAppStore';
 import { apiGet, apiPost, apiDelete } from './client';
 import { offlineCache } from './offlineCache';
+import { getCatalog, normalizeTrackId, catalogTopicIds, resolveLiveSelection } from './catalogApi';
 import {
   mockChaptersBySubject,
   mockClasses,
@@ -313,7 +314,11 @@ export const educationApi = {
       return allExamTypes;
     }
 
-    // Live: the backend lists every exam type it knows; keep only those with real subjects.
+    // Live: the catalog index lists only tracks that have playable content.
+    const catalog = await getCatalog();
+    if (catalog) return catalog.tracks.map((t) => ({ examType: t.id, label: t.label }));
+
+    // Older backend without a catalog: it lists every exam type it knows, so keep only those with real subjects.
     const response = await apiGet<any[]>('/v1/curriculum/exam-types');
     const candidates = response.map((item) => ({
       examType: item.id || item.examType,
@@ -388,8 +393,14 @@ export const educationApi = {
       return mockClasses;
     }
 
-    // Live: the backend pads the class list (6-10) even where nothing is published, so
-    // keep only classes that really have at least one subject with content.
+    // Live: the catalog index lists only class levels that have a course with playable content.
+    const catalog = await getCatalog();
+    if (catalog) {
+      const school = catalog.tracks.find((t) => t.id === 'SCHOOL');
+      return (school?.classLevels ?? []).map((id) => mapClassLevelResponse({ id }));
+    }
+
+    // Older backend without a catalog: it pads the class list (6-10), so keep only classes with at least one subject.
     const response = await apiGet<Array<{ classLevel: number }>>('/v1/curriculum/classes');
     const levels = response.map(mapClassLevelResponse);
     const withContent = await Promise.all(
@@ -414,6 +425,14 @@ export const educationApi = {
         : rawSubjects;
     }
 
+    const catalog = await getCatalog();
+    if (catalog) {
+      const school = catalog.tracks.find((t) => t.id === 'SCHOOL');
+      return (school?.courses ?? [])
+        .filter((c) => c.classLevel === classId)
+        .map((c) => ({ ...mapSubjectResponse(c), iconName: c.iconName }));
+    }
+
     const response = await apiGet<Array<{ id: string; name: string; chapterCount?: number }>>(
       `/v1/curriculum/classes/${classId}/subjects`
     );
@@ -433,6 +452,12 @@ export const educationApi = {
           .filter((s) => SUBJECTS_WITH_REAL_REELS.has(s.id));
       }
       return localSubjects;
+    }
+
+    const catalog = await getCatalog();
+    if (catalog) {
+      const track = catalog.tracks.find((t) => t.id === normalizeTrackId(examType));
+      return (track?.courses ?? []).map((c) => ({ ...mapSubjectResponse(c), iconName: c.iconName }));
     }
 
     const response = await apiGet<Array<{ id: string; name: string; chapterCount?: number }>>(
@@ -460,6 +485,12 @@ export const educationApi = {
         : (mockChaptersBySubject['math-10'] ?? []);
     }
 
+    const catalog = await getCatalog();
+    if (catalog) {
+      const course = catalog.tracks.flatMap((t) => t.courses).find((c) => c.id === subjectId);
+      return (course?.chapters ?? []).map((ch) => mapChapterResponse({ id: ch.id, subjectId, title: ch.title }));
+    }
+
     const response = await apiGet<
       Array<{ id: string; subjectId: string; title: string; topicCount?: number }>
     >(`/v1/curriculum/subjects/${subjectId}/chapters`);
@@ -480,7 +511,22 @@ export const educationApi = {
       return mockTopics.slice(0, 3);
     }
 
-    // Live: a topic without a published reel is not "live" yet, so hide it.
+    const catalog = await getCatalog();
+    if (catalog) {
+      const chapter = catalog.tracks
+        .flatMap((t) => t.courses)
+        .flatMap((c) => c.chapters)
+        .find((ch) => ch.id === chapterId);
+      return (chapter?.topics ?? []).map((t) => ({
+        id: t.id,
+        chapterId,
+        title: t.title,
+        difficulty: t.difficulty,
+        reelCount: t.reelCount,
+      }));
+    }
+
+    // Older backend without a catalog: a topic without a published reel is not "live" yet, so hide it.
     const liveTopics = await apiGet<TopicDto[]>(`/v1/curriculum/chapters/${chapterId}/topics`);
     return liveTopics.filter(hasLiveContent('reelCount'));
   },
@@ -857,18 +903,25 @@ export const educationApi = {
     }
 
     try {
+      // A saved selection may point at content that is not live; ask for what the catalog really has.
+      const catalog = await getCatalog().catch(() => null);
+      const wanted = catalog
+        ? resolveLiveSelection(catalog, examType ?? useAppStore.getState().selectedExamType, classLevel ?? useAppStore.getState().selectedClassId)
+        : { examType, classLevel };
       const params = new URLSearchParams();
-      if (examType) params.append('examType', examType);
-      if (classLevel) params.append('classLevel', classLevel.toString());
+      if (wanted.examType) params.append('examType', wanted.examType);
+      if (wanted.classLevel) params.append('classLevel', wanted.classLevel.toString());
       const query = params.toString() ? `?${params.toString()}` : '';
       const res = await apiGet<HomeFeedDto>(`/v1/feed${query}`);
       if (res) {
         // Hide topics that have no published reel yet.
-        const live = (topics?: TopicDetailDto[]) => (topics ?? []).filter(hasLiveContent('reelCount'));
+        const listed = catalog ? catalogTopicIds(catalog) : null;
+        const live = (topics?: TopicDetailDto[]) =>
+          (topics ?? []).filter(hasLiveContent('reelCount')).filter((t) => !listed || listed.has(t.id));
         res.continueLearning = live(res.continueLearning);
         res.recommended = live(res.recommended);
         res.quickRevision = live(res.quickRevision);
-        res.trendingReels = res.trendingReels ?? [];
+        res.trendingReels = (res.trendingReels ?? []).filter((r) => !listed || listed.has(r.topicId));
         offlineCache.set(cacheKey, res);
       }
       return res;
@@ -941,8 +994,13 @@ export const educationApi = {
       if (query?.cursor) params.append('cursor', query.cursor);
 
       const res = await apiGet<CommunityReelFeedResponseDto>(`/v1/feed/trending?${params.toString()}`);
-      // An empty live result is a valid answer: show nothing rather than mock reels.
-      const enriched = enrichViewerState(res);
+      // An empty live result is a valid answer: show nothing rather than mock reels. Reels of topics the
+      // catalog index does not list (demo placeholders, unplayable videos) are not live content.
+      const catalog = await getCatalog().catch(() => null);
+      const listed = catalog ? catalogTopicIds(catalog) : null;
+      const enriched = enrichViewerState(
+        listed ? { ...res, items: res.items.filter((item) => listed.has(item.topicId)) } : res
+      );
       offlineCache.set(cacheKey, enriched);
       return enriched;
     } catch (e) {

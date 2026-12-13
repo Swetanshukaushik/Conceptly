@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Pressable, Modal, TextInput, Platform, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 
 import { ScreenContainer } from '@/components/ui/ScreenContainer';
 import { AppHeader } from '@/components/ui/AppHeader';
@@ -358,6 +358,14 @@ export default function ProfileScreen() {
               }}
             />
           )}
+        </AppCard>
+
+        <AppCard style={{ marginTop: 12 }}>
+          <AppText variant="bodyMedium" style={{ fontWeight: '700', marginBottom: 4 }}>Credits</AppText>
+          <AppText variant="caption" tone="secondary" style={{ marginBottom: 12 }}>
+            The 3D models, maps, molecules and software our reels are made with.
+          </AppText>
+          <AppButton label="View credits →" variant="secondary" onPress={() => router.push('/credits' as Href)} />
         </AppCard>
       </View>
 

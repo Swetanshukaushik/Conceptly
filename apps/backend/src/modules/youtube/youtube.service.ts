@@ -1,6 +1,7 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
+import type { CatalogYoutubeCourse } from '../catalog/catalog.types';
 
 /**
  * Serves the curated YouTube catalogs (topic -> ordered YouTube videos + notes + quiz) produced by
@@ -110,6 +111,51 @@ export class YoutubeService {
         topics: (ch.topics ?? []).map((t: any) => this.publicTopic(t, ch)),
       })),
     };
+  }
+
+  /** Changes whenever a catalog file is added, removed or regenerated; used by the catalog index to know when to rebuild. */
+  fingerprint(): string {
+    this.reloadIfChanged();
+    return [...this.catalogs.values()].map((c) => `${c.id}@${c.version ?? ''}@${c.generatedAt ?? ''}`).sort().join('|');
+  }
+
+  /** Availability summary (no notes, quizzes or video details) for the catalog index. */
+  summaries(): CatalogYoutubeCourse[] {
+    this.reloadIfChanged();
+    return [...this.catalogs.values()]
+      .map((catalog) => {
+        const chapters = (catalog.chapters ?? []).map((ch: any) => {
+          const topics = (ch.topics ?? []).map((t: any) => {
+            const shorts = (t.reels ?? []).filter((r: any) => r.isShort === true);
+            const curated = t.status === 'curated' && shorts.length > 0;
+            return { id: t.id, title: t.title, status: curated ? 'curated' : t.status ?? 'pending', reelCount: curated ? shorts.length : 0 };
+          });
+          return {
+            id: ch.id,
+            number: ch.number,
+            title: ch.title,
+            topicCount: topics.length,
+            curatedTopicCount: topics.filter((t: any) => t.status === 'curated').length,
+            topics,
+          };
+        });
+        const topics = chapters.flatMap((c: any) => c.topics);
+        return {
+          id: catalog.id,
+          source: 'youtube' as const,
+          title: catalog.title,
+          board: catalog.board,
+          classLevel: catalog.classLevel,
+          subject: catalog.subject,
+          version: catalog.version,
+          chapterCount: chapters.length,
+          topicCount: topics.length,
+          curatedTopicCount: topics.filter((t: any) => t.status === 'curated').length,
+          reelCount: topics.reduce((n: number, t: any) => n + t.reelCount, 0),
+          chapters,
+        };
+      })
+      .sort((a, b) => a.id.localeCompare(b.id));
   }
 
   listCatalogs() {

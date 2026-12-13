@@ -5,7 +5,13 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
 
   DATABASE_URL: z.string().optional(),
-  REDIS_URL: z.string().default('redis://localhost:6379')
+  REDIS_URL: z.string().default('redis://localhost:6379'),
+
+  // Catalog index (see CATALOG_INDEX.md); all optional
+  CATALOG_ADMIN_TOKEN: z.string().optional(),
+  CATALOG_CHECK_INTERVAL_MS: z.coerce.number().int().positive().optional(),
+  CATALOG_PLACEHOLDER_HOSTS: z.string().optional(),
+  CATALOG_INCLUDE_DEMO: z.string().optional()
 });
 
 export type AppEnv = z.infer<typeof envSchema>;

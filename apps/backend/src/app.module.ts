@@ -16,6 +16,7 @@ import { FeedModule } from './modules/feed/feed.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { AuthMiddleware } from './modules/auth/auth.middleware';
 import { YoutubeModule } from './modules/youtube/youtube.module';
+import { CatalogModule } from './modules/catalog/catalog.module';
 
 @Module({
   imports: [
@@ -41,7 +42,8 @@ import { YoutubeModule } from './modules/youtube/youtube.module';
     BookmarksModule,
     FeedModule,
     AnalyticsModule,
-    YoutubeModule
+    YoutubeModule,
+    CatalogModule
   ]
 })
 export class AppModule implements NestModule {

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { useAppStore } from '@/store/useAppStore';
+import { resetCatalogCache } from '@/services/api/catalogApi';
 
 export function QueryProvider({ children }: { children: React.ReactNode }) {
   const [client] = useState(
@@ -24,6 +25,7 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
     if (previousSource.current !== apiDataSource) {
       previousSource.current = apiDataSource;
       client.clear();
+      resetCatalogCache();
     }
   }, [apiDataSource, client]);
 
